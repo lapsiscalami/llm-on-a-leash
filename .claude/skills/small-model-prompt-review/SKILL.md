@@ -29,7 +29,7 @@ Flag each of these in the example the model sees:
 
 ### 3. Choices: will the model spread out, or collapse?
 - **"Pick something new / be creative / vary":** the model will collapse onto a few favourites. Recommend dealing from a seeded shuffled list in code. *Reproduced here on all three models: a clear gain in spread and far fewer repeats, still short of random. [Entry 1](https://github.com/lapsiscalami/llm-on-a-leash/blob/master/PATTERNS.md#1-dont-ask-for-variety-deal-it).*
-- **"Pick one of N" classifications:** these can collapse onto one option on some models. Suggest the user **measure** the spread on their model before changing anything. Yes/no decomposition is *not* a proven fix: it lifted one model, hurt another, and made a third collapse outright. *Reproduced here. [Entry 8](https://github.com/lapsiscalami/llm-on-a-leash/blob/master/PATTERNS.md#8-watch-pick-one-fields-collapse).*
+- **"Pick one of N" classifications:** these can collapse onto one option on some models. A well-formed one (a `One of:` list, a few options, code owning what each means) is not a finding by itself: put "measure how answers spread across its options" under **What to measure**. Report it as a finding only when there's a sign of trouble: an unprefixed or long option list, a prompt crowded with other fields, or a reported missing option. Yes/no decomposition is *not* a proven fix: it lifted one model, hurt another, and made a third collapse outright. For a classification the application depends on, a decision model may serve better ([entry 11](https://github.com/lapsiscalami/llm-on-a-leash/blob/master/PATTERNS.md#11-for-a-closed-answer-ask-a-decision-model)). *Reproduced here. [Entry 8](https://github.com/lapsiscalami/llm-on-a-leash/blob/master/PATTERNS.md#8-watch-pick-one-fields-collapse).*
 
 ### 4. Numbers: is the model asked for a float or a score?
 - Flag numeric output fields where the model is being *creative* (amounts, weights, intensities). Recommend a few words mapped to ranges in code. *Reproduced here: helped the two smaller models, not Gemma 4 E4B, where it's insurance rather than a fix. [Entry 3](https://github.com/lapsiscalami/llm-on-a-leash/blob/master/PATTERNS.md#3-ask-for-words-not-numbers).*
@@ -43,7 +43,7 @@ Read the parser:
 - **Required fields that are really optional:** small models omit them. Default them or derive them.
 - **Silent fallback:** if the parser can never fail, is every fallback **logged**? If not, flag it. A field that always falls back looks healthy.
 - **Optional events or actions:** does an unrecognised value get rounded to a real one? If absence means "nothing happens", it should drop instead.
-- *Reproduced here: in one run Gemma 4 E4B kept talking after "yes" or "no", and a strict parser threw those answers away; the smaller models didn't, and a later E4B run didn't either. The habit comes and goes, which is why the parser should be forgiving by default. [Entry 4](https://github.com/lapsiscalami/llm-on-a-leash/blob/master/PATTERNS.md#4-dont-throw-out-answers-that-are-almost-right-but-log-it-when-you-guess).*
+- *Reproduced here: in one run Gemma 4 E4B kept talking after "yes" or "no", and a strict parser threw those answers away; the smaller models didn't, and a later E4B run didn't either. The habit comes and goes, which is why the parser should be forgiving by default. [Entry 4](https://github.com/lapsiscalami/llm-on-a-leash/blob/master/PATTERNS.md#4-accept-answers-that-are-almost-right-but-record-every-fallback).*
 
 ### 6. Chaining: is one call's output handed to another as a default?
 - Flag prompts that inject a previous model call's guess ("the validator thinks X — use it unless clearly wrong"). Recommend each call work from the original input instead.
@@ -51,14 +51,14 @@ Read the parser:
 
 ### 7. Temperature: is it set per prompt and per model?
 - Flag one global temperature across prompts, or one value copied across models. Recommend a level per prompt (logic / balanced / creative) mapped to a number per model, and check the model maker's recommendation (Google recommends 1.0 for Gemma 4). Present this as configuration hygiene, not a measured gain.
-- *Reproduced here on Gemma 4 E4B, no clear gap between 0.1 and 1.0. Recommend the per-model table because makers' recommendations differ, not because cooler measured better. [Entry 6](https://github.com/lapsiscalami/llm-on-a-leash/blob/master/PATTERNS.md#6-temperature-is-a-dial-set-per-prompt-and-per-model).*
+- *Reproduced here on Gemma 4 E4B, no clear gap between 0.1 and 1.0. Recommend the per-model table because makers' recommendations differ, not because cooler measured better. [Entry 6](https://github.com/lapsiscalami/llm-on-a-leash/blob/master/PATTERNS.md#6-set-temperature-for-the-job-and-the-model).*
 
 ### 8. Length: is prose capped from above?
 - Prose fields with no cap: recommend "up to ~N words". Flag ranges ("150–300 words"); small models ignore floors.
 - List-of-prose fields with no per-item cap: recommend "each ≤N words".
 - Narratives with no opening instruction: suggest "Open with a zinger of what happened."
 - Length limits stated in several places: recommend one place.
-- *Measured in NextOath, not reproduced here: large drops in over-long list items and filler openings. [Entry 7](https://github.com/lapsiscalami/llm-on-a-leash/blob/master/PATTERNS.md#7-cap-length-from-above-and-kill-the-filler-opening).*
+- *Measured in NextOath, not reproduced here: large drops in over-long list items and filler openings. [Entry 7](https://github.com/lapsiscalami/llm-on-a-leash/blob/master/PATTERNS.md#7-cap-length-from-above-and-remove-filler-openings).*
 
 ## Output
 

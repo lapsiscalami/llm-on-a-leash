@@ -23,7 +23,7 @@ export function questionUser(worldSummary: string, dealtTopic: string): string {
   return `WORLD SO FAR: ${worldSummary}
 TOPIC FOR THIS QUESTION: ${dealtTopic}
 
-Write one question about that topic, up to ~40 words, that the players can answer in a sentence or two.
+Write one question about that topic that the players can answer in a sentence or two.
 
 Return RAW JSON only:
 {"question": "the question, up to ~40 words, about the dealt topic",
