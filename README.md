@@ -81,7 +81,33 @@ How many of 10 strong answers the judge scored 4 of 5 or better. A fair judge wo
 
 Same answers judged both ways, counting criteria passed of 5: E2B 2 rose, 0 fell, net +4 (*p* 0.25); Llama 3.1 1 rose, 1 fell, net 0 (*p* 0.75); E4B none moved. E2B's gain is consistent in direction, but 10 answers are too few to rule out luck. It didn't make the judge easier to please either: no weak answer reached 4 on any model. Test it on yours.
 
-Two more are measured and weaker: a forgiving parser rescued 40 of 260 answers on E4B and none on the other two (entry 4), and handing the judge an earlier call's guess pulled it toward the guess on both Gemmas but not firmly at 30 plans (entry 5). One is measured and did not hold: yes/no questions in place of a "pick one" field fixed one model and broke another (entry 8). The fix that did hold was a different kind of model: a small open **decision model**, asked the same 30 plans as one described choice, got 27 right (entry 11 and [DECISIONS.md](DECISIONS.md)). The field guide has the full set, with evidence labels and numbers where measured, and the report prints every table.
+Two more are measured and weaker: a forgiving parser rescued 40 of 260 answers on E4B and none on the other two (entry 4), and handing the judge an earlier call's guess pulled it toward the guess on both Gemmas but not firmly at 30 plans (entry 5). One is measured and did not hold: yes/no questions in place of a "pick one" field fixed one model and broke another (entry 8). The fix that did hold was a different kind of model, below. The field guide has the full set, with evidence labels and numbers where measured, and the report prints every table.
+
+### NEW: a decision model for closed questions ([DECISIONS.md](DECISIONS.md))
+
+[DECISIONS.md](DECISIONS.md) is a second field guide focused on game judgments: validating player actions, classifying intent, evaluating responses, and moderating content.
+
+When a judgment can be expressed as a yes/no question, a choice between options, or a rating on a scale, a **decision model** can be used in place of a generative LLM. Rather than generating text that the game needs to interpret, it returns probabilities for the possible answers in a single pass. The game determines what to do with those results.
+
+To try it, run `ollama pull laya` and then `npm run demo:decide`. `npm run measure:decisions` runs the tests on your model and adds the results to section 11 of the report.
+
+How many of the 30 plans from entry 8 each model labelled correctly. Before is each chat model in its better form (pick-one for E2B and Llama 3.1, yes/no for E4B). After is `laya`, a 421M decision model, asked one question with a description of each answer.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/charts/decision-accuracy-dark.svg">
+  <img src="assets/charts/decision-accuracy-light.svg" width="520" alt="Dumbbell chart of plans classified correctly, out of 30. Chat model in its better form vs decision model: E2B 26 to 27, Llama 3.1 23 to 27, E4B 23 to 27. Perfect is 30.">
+</picture>
+
+*p*: E2B 0.500, Llama 3.1 0.172, E4B 0.145. None is small, so with 30 plans the higher count could be luck. Two things are clearer. No kind of plan collapsed: the decision model's weakest kind was 8 of 10, while each chat model's weakest was 4 to 7 of 10. And a call took about 30 ms (median, on my machine).
+
+Seconds until the game can act on a verdict, in NextOath (D4). Before, one chat call returned the verdict and its text together. After, a decision call returns the verdict and the text is written afterwards.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/charts/decision-latency-dark.svg">
+  <img src="assets/charts/decision-latency-light.svg" width="520" alt="Dumbbell chart of seconds until the game can act, fewer is better. Chat model call vs decision call: judging a world-building answer 12.5 to 0.35 seconds, judging a strategy action 7.8 to 0.32 seconds.">
+</picture>
+
+Measured in NextOath on a hosted decision endpoint and not reproduced here, so there's no *p*. The chart shows the wait before the game can move on, not the time to write the text, which still runs afterwards.
 
 ## What's here
 
