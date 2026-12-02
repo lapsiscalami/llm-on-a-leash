@@ -1,6 +1,6 @@
 {
   "model": "laya",
-  "recordedAt": "2026-12-02T21:32:05.399Z",
+  "recordedAt": "2026-12-02T22:03:53.894Z",
   "calls": [
     {
       "input": "We raid Merrow's salt warehouse at night and carry off everything we can.",
@@ -705,7 +705,7 @@
         },
         "trap": {
           "type": "noul",
-          "instructions": "Does this plan set a trap that springs on an enemy later?",
+          "instructions": "Does this plan spring something on an enemy later?",
           "criteria": {
             "true": "an ambush, snare, bait, or deception waiting for an enemy",
             "false": "acts openly and right away"
@@ -715,11 +715,11 @@
       "answers": {
         "steal": {
           "type": "noul",
-          "noul": 0.9543016891340295
+          "noul": 0.9547044010816882
         },
         "trap": {
           "type": "noul",
-          "noul": 0.4645071763892084
+          "noul": 0.4450659581655725
         }
       }
     },
@@ -736,7 +736,7 @@
         },
         "trap": {
           "type": "noul",
-          "instructions": "Does this plan set a trap that springs on an enemy later?",
+          "instructions": "Does this plan spring something on an enemy later?",
           "criteria": {
             "true": "an ambush, snare, bait, or deception waiting for an enemy",
             "false": "acts openly and right away"
@@ -750,7 +750,7 @@
         },
         "trap": {
           "type": "noul",
-          "noul": 0.7582618353790215
+          "noul": 0.747327926671801
         }
       }
     },
@@ -767,7 +767,7 @@
         },
         "trap": {
           "type": "noul",
-          "instructions": "Does this plan set a trap that springs on an enemy later?",
+          "instructions": "Does this plan spring something on an enemy later?",
           "criteria": {
             "true": "an ambush, snare, bait, or deception waiting for an enemy",
             "false": "acts openly and right away"
@@ -781,7 +781,7 @@
         },
         "trap": {
           "type": "noul",
-          "noul": 0.3756685256250809
+          "noul": 0.24339019144223595
         }
       }
     },
@@ -798,7 +798,7 @@
         },
         "trap": {
           "type": "noul",
-          "instructions": "Does this plan set a trap that springs on an enemy later?",
+          "instructions": "Does this plan spring something on an enemy later?",
           "criteria": {
             "true": "an ambush, snare, bait, or deception waiting for an enemy",
             "false": "acts openly and right away"
@@ -812,7 +812,7 @@
         },
         "trap": {
           "type": "noul",
-          "noul": 0.3102009375931966
+          "noul": 0.36847251884555327
         }
       }
     },
@@ -829,7 +829,7 @@
         },
         "trap": {
           "type": "noul",
-          "instructions": "Does this plan set a trap that springs on an enemy later?",
+          "instructions": "Does this plan spring something on an enemy later?",
           "criteria": {
             "true": "an ambush, snare, bait, or deception waiting for an enemy",
             "false": "acts openly and right away"
@@ -843,7 +843,7 @@
         },
         "trap": {
           "type": "noul",
-          "noul": 0.5196893077785214
+          "noul": 0.49040543557775007
         }
       }
     },
@@ -860,7 +860,7 @@
         },
         "trap": {
           "type": "noul",
-          "instructions": "Does this plan set a trap that springs on an enemy later?",
+          "instructions": "Does this plan spring something on an enemy later?",
           "criteria": {
             "true": "an ambush, snare, bait, or deception waiting for an enemy",
             "false": "acts openly and right away"
@@ -874,7 +874,7 @@
         },
         "trap": {
           "type": "noul",
-          "noul": 0.6686357836782659
+          "noul": 0.5350101245622558
         }
       }
     },
@@ -891,7 +891,7 @@
         },
         "trap": {
           "type": "noul",
-          "instructions": "Does this plan set a trap that springs on an enemy later?",
+          "instructions": "Does this plan spring something on an enemy later?",
           "criteria": {
             "true": "an ambush, snare, bait, or deception waiting for an enemy",
             "false": "acts openly and right away"
@@ -905,7 +905,7 @@
         },
         "trap": {
           "type": "noul",
-          "noul": 0.7138474027208427
+          "noul": 0.5424998345246379
         }
       }
     },
@@ -922,7 +922,7 @@
         },
         "trap": {
           "type": "noul",
-          "instructions": "Does this plan set a trap that springs on an enemy later?",
+          "instructions": "Does this plan spring something on an enemy later?",
           "criteria": {
             "true": "an ambush, snare, bait, or deception waiting for an enemy",
             "false": "acts openly and right away"
@@ -936,7 +936,7 @@
         },
         "trap": {
           "type": "noul",
-          "noul": 0.5355908429707413
+          "noul": 0.6799013293283355
         }
       }
     },
@@ -953,7 +953,7 @@
         },
         "trap": {
           "type": "noul",
-          "instructions": "Does this plan set a trap that springs on an enemy later?",
+          "instructions": "Does this plan spring something on an enemy later?",
           "criteria": {
             "true": "an ambush, snare, bait, or deception waiting for an enemy",
             "false": "acts openly and right away"
@@ -967,7 +967,7 @@
         },
         "trap": {
           "type": "noul",
-          "noul": 0.6875261500057908
+          "noul": 0.5493606156974394
         }
       }
     },
@@ -984,7 +984,7 @@
         },
         "trap": {
           "type": "noul",
-          "instructions": "Does this plan set a trap that springs on an enemy later?",
+          "instructions": "Does this plan spring something on an enemy later?",
           "criteria": {
             "true": "an ambush, snare, bait, or deception waiting for an enemy",
             "false": "acts openly and right away"
@@ -998,7 +998,7 @@
         },
         "trap": {
           "type": "noul",
-          "noul": 0.5827630703138941
+          "noul": 0.5325417922842411
         }
       }
     },
@@ -1015,7 +1015,7 @@
         },
         "trap": {
           "type": "noul",
-          "instructions": "Does this plan set a trap that springs on an enemy later?",
+          "instructions": "Does this plan spring something on an enemy later?",
           "criteria": {
             "true": "an ambush, snare, bait, or deception waiting for an enemy",
             "false": "acts openly and right away"
@@ -1029,7 +1029,7 @@
         },
         "trap": {
           "type": "noul",
-          "noul": 0.8478267810452585
+          "noul": 0.5813610586996408
         }
       }
     },
@@ -1046,7 +1046,7 @@
         },
         "trap": {
           "type": "noul",
-          "instructions": "Does this plan set a trap that springs on an enemy later?",
+          "instructions": "Does this plan spring something on an enemy later?",
           "criteria": {
             "true": "an ambush, snare, bait, or deception waiting for an enemy",
             "false": "acts openly and right away"
@@ -1060,7 +1060,7 @@
         },
         "trap": {
           "type": "noul",
-          "noul": 0.8794628948068002
+          "noul": 0.8442011663735061
         }
       }
     },
@@ -1077,7 +1077,7 @@
         },
         "trap": {
           "type": "noul",
-          "instructions": "Does this plan set a trap that springs on an enemy later?",
+          "instructions": "Does this plan spring something on an enemy later?",
           "criteria": {
             "true": "an ambush, snare, bait, or deception waiting for an enemy",
             "false": "acts openly and right away"
@@ -1087,11 +1087,11 @@
       "answers": {
         "steal": {
           "type": "noul",
-          "noul": 0.3456434246007308
+          "noul": 0.34652230694782016
         },
         "trap": {
           "type": "noul",
-          "noul": 0.8706452153999997
+          "noul": 0.7518682711531793
         }
       }
     },
@@ -1108,7 +1108,7 @@
         },
         "trap": {
           "type": "noul",
-          "instructions": "Does this plan set a trap that springs on an enemy later?",
+          "instructions": "Does this plan spring something on an enemy later?",
           "criteria": {
             "true": "an ambush, snare, bait, or deception waiting for an enemy",
             "false": "acts openly and right away"
@@ -1122,7 +1122,7 @@
         },
         "trap": {
           "type": "noul",
-          "noul": 0.852084047788911
+          "noul": 0.7648671167716752
         }
       }
     },
@@ -1139,7 +1139,7 @@
         },
         "trap": {
           "type": "noul",
-          "instructions": "Does this plan set a trap that springs on an enemy later?",
+          "instructions": "Does this plan spring something on an enemy later?",
           "criteria": {
             "true": "an ambush, snare, bait, or deception waiting for an enemy",
             "false": "acts openly and right away"
@@ -1153,7 +1153,7 @@
         },
         "trap": {
           "type": "noul",
-          "noul": 0.6923282850303816
+          "noul": 0.5859186566762248
         }
       }
     },
@@ -1170,7 +1170,7 @@
         },
         "trap": {
           "type": "noul",
-          "instructions": "Does this plan set a trap that springs on an enemy later?",
+          "instructions": "Does this plan spring something on an enemy later?",
           "criteria": {
             "true": "an ambush, snare, bait, or deception waiting for an enemy",
             "false": "acts openly and right away"
@@ -1184,7 +1184,7 @@
         },
         "trap": {
           "type": "noul",
-          "noul": 0.7471261342717502
+          "noul": 0.5935194139660173
         }
       }
     },
@@ -1201,7 +1201,7 @@
         },
         "trap": {
           "type": "noul",
-          "instructions": "Does this plan set a trap that springs on an enemy later?",
+          "instructions": "Does this plan spring something on an enemy later?",
           "criteria": {
             "true": "an ambush, snare, bait, or deception waiting for an enemy",
             "false": "acts openly and right away"
@@ -1215,7 +1215,7 @@
         },
         "trap": {
           "type": "noul",
-          "noul": 0.7985870402270833
+          "noul": 0.6021899938376016
         }
       }
     },
@@ -1232,7 +1232,7 @@
         },
         "trap": {
           "type": "noul",
-          "instructions": "Does this plan set a trap that springs on an enemy later?",
+          "instructions": "Does this plan spring something on an enemy later?",
           "criteria": {
             "true": "an ambush, snare, bait, or deception waiting for an enemy",
             "false": "acts openly and right away"
@@ -1246,7 +1246,7 @@
         },
         "trap": {
           "type": "noul",
-          "noul": 0.6583557731156264
+          "noul": 0.5042310730076419
         }
       }
     },
@@ -1263,7 +1263,7 @@
         },
         "trap": {
           "type": "noul",
-          "instructions": "Does this plan set a trap that springs on an enemy later?",
+          "instructions": "Does this plan spring something on an enemy later?",
           "criteria": {
             "true": "an ambush, snare, bait, or deception waiting for an enemy",
             "false": "acts openly and right away"
@@ -1277,7 +1277,7 @@
         },
         "trap": {
           "type": "noul",
-          "noul": 0.8937190454617129
+          "noul": 0.8400695006195579
         }
       }
     },
@@ -1294,7 +1294,7 @@
         },
         "trap": {
           "type": "noul",
-          "instructions": "Does this plan set a trap that springs on an enemy later?",
+          "instructions": "Does this plan spring something on an enemy later?",
           "criteria": {
             "true": "an ambush, snare, bait, or deception waiting for an enemy",
             "false": "acts openly and right away"
@@ -1308,7 +1308,7 @@
         },
         "trap": {
           "type": "noul",
-          "noul": 0.8247410142492807
+          "noul": 0.5502762841519645
         }
       }
     },
@@ -1325,7 +1325,7 @@
         },
         "trap": {
           "type": "noul",
-          "instructions": "Does this plan set a trap that springs on an enemy later?",
+          "instructions": "Does this plan spring something on an enemy later?",
           "criteria": {
             "true": "an ambush, snare, bait, or deception waiting for an enemy",
             "false": "acts openly and right away"
@@ -1339,7 +1339,7 @@
         },
         "trap": {
           "type": "noul",
-          "noul": 0.6088992948221554
+          "noul": 0.474159936685192
         }
       }
     },
@@ -1356,7 +1356,7 @@
         },
         "trap": {
           "type": "noul",
-          "instructions": "Does this plan set a trap that springs on an enemy later?",
+          "instructions": "Does this plan spring something on an enemy later?",
           "criteria": {
             "true": "an ambush, snare, bait, or deception waiting for an enemy",
             "false": "acts openly and right away"
@@ -1370,7 +1370,7 @@
         },
         "trap": {
           "type": "noul",
-          "noul": 0.3490586793067213
+          "noul": 0.33301049922151726
         }
       }
     },
@@ -1387,7 +1387,7 @@
         },
         "trap": {
           "type": "noul",
-          "instructions": "Does this plan set a trap that springs on an enemy later?",
+          "instructions": "Does this plan spring something on an enemy later?",
           "criteria": {
             "true": "an ambush, snare, bait, or deception waiting for an enemy",
             "false": "acts openly and right away"
@@ -1401,7 +1401,7 @@
         },
         "trap": {
           "type": "noul",
-          "noul": 0.35893478845986193
+          "noul": 0.36497529717017174
         }
       }
     },
@@ -1418,7 +1418,7 @@
         },
         "trap": {
           "type": "noul",
-          "instructions": "Does this plan set a trap that springs on an enemy later?",
+          "instructions": "Does this plan spring something on an enemy later?",
           "criteria": {
             "true": "an ambush, snare, bait, or deception waiting for an enemy",
             "false": "acts openly and right away"
@@ -1432,7 +1432,7 @@
         },
         "trap": {
           "type": "noul",
-          "noul": 0.40260996656045683
+          "noul": 0.4680548428911244
         }
       }
     },
@@ -1449,7 +1449,7 @@
         },
         "trap": {
           "type": "noul",
-          "instructions": "Does this plan set a trap that springs on an enemy later?",
+          "instructions": "Does this plan spring something on an enemy later?",
           "criteria": {
             "true": "an ambush, snare, bait, or deception waiting for an enemy",
             "false": "acts openly and right away"
@@ -1463,7 +1463,7 @@
         },
         "trap": {
           "type": "noul",
-          "noul": 0.5863497278079982
+          "noul": 0.514416494025205
         }
       }
     },
@@ -1480,7 +1480,7 @@
         },
         "trap": {
           "type": "noul",
-          "instructions": "Does this plan set a trap that springs on an enemy later?",
+          "instructions": "Does this plan spring something on an enemy later?",
           "criteria": {
             "true": "an ambush, snare, bait, or deception waiting for an enemy",
             "false": "acts openly and right away"
@@ -1494,7 +1494,7 @@
         },
         "trap": {
           "type": "noul",
-          "noul": 0.7089605547734761
+          "noul": 0.6221686110965191
         }
       }
     },
@@ -1511,7 +1511,7 @@
         },
         "trap": {
           "type": "noul",
-          "instructions": "Does this plan set a trap that springs on an enemy later?",
+          "instructions": "Does this plan spring something on an enemy later?",
           "criteria": {
             "true": "an ambush, snare, bait, or deception waiting for an enemy",
             "false": "acts openly and right away"
@@ -1525,7 +1525,7 @@
         },
         "trap": {
           "type": "noul",
-          "noul": 0.5127570919987241
+          "noul": 0.47118403569874306
         }
       }
     },
@@ -1542,7 +1542,7 @@
         },
         "trap": {
           "type": "noul",
-          "instructions": "Does this plan set a trap that springs on an enemy later?",
+          "instructions": "Does this plan spring something on an enemy later?",
           "criteria": {
             "true": "an ambush, snare, bait, or deception waiting for an enemy",
             "false": "acts openly and right away"
@@ -1556,7 +1556,7 @@
         },
         "trap": {
           "type": "noul",
-          "noul": 0.7450042219932429
+          "noul": 0.5272363566241008
         }
       }
     },
@@ -1573,7 +1573,7 @@
         },
         "trap": {
           "type": "noul",
-          "instructions": "Does this plan set a trap that springs on an enemy later?",
+          "instructions": "Does this plan spring something on an enemy later?",
           "criteria": {
             "true": "an ambush, snare, bait, or deception waiting for an enemy",
             "false": "acts openly and right away"
@@ -1587,7 +1587,7 @@
         },
         "trap": {
           "type": "noul",
-          "noul": 0.5074939250448949
+          "noul": 0.4488459234354432
         }
       }
     },
@@ -1604,7 +1604,7 @@
         },
         "trap": {
           "type": "noul",
-          "instructions": "Does this plan set a trap that springs on an enemy later?",
+          "instructions": "Does this plan spring something on an enemy later?",
           "criteria": {
             "true": "an ambush, snare, bait, or deception waiting for an enemy",
             "false": "acts openly and right away"
@@ -1618,7 +1618,7 @@
         },
         "trap": {
           "type": "noul",
-          "noul": 0.4091501315470392
+          "noul": 0.41979685799089095
         }
       }
     },

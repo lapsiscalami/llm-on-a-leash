@@ -15,7 +15,7 @@
  * patterns in DECISIONS.md don't depend on the vendor.
  */
 
-import { readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
+import { readFileSync, writeFileSync, existsSync, mkdirSync, renameSync } from "node:fs";
 
 /** One closed question. The model never sees the key, only the text. */
 export type DecisionQuestion =
@@ -52,6 +52,8 @@ export interface Decider {
   readonly label: string;
   /** Score every question against one input, in one call. */
   decide(input: string, questions: Record<string, DecisionQuestion>): Promise<DecisionResult>;
+  /** Call once after a run succeeds. A recording decider saves its fixture here, and only here. */
+  finish?(): void;
 }
 
 /** Probability of "yes" for a yes/no answer (0.5 when it's missing). */
@@ -189,12 +191,19 @@ class RecordingDecider implements Decider {
     this.label = `${inner.label} (recording)`;
     this.rec = { model: inner.label.replace(/^\w+ /, ""), recordedAt: new Date().toISOString(), calls: [] };
   }
+  // Answers collect in memory and go to a temporary file as they arrive;
+  // the replay fixture is replaced only by finish(), after the whole run
+  // succeeded. A failed or interrupted recording leaves the old fixture,
+  // and the default replay, intact.
   async decide(input: string, questions: Record<string, DecisionQuestion>): Promise<DecisionResult> {
     const r = await this.inner.decide(input, questions);
     this.rec.calls.push({ input, questions, answers: r.answers });
     mkdirSync("fixtures", { recursive: true });
-    writeFileSync(decisionFixture(this.name), JSON.stringify(this.rec, null, 2));
+    writeFileSync(`${decisionFixture(this.name)}.partial`, JSON.stringify(this.rec, null, 2));
     return r;
+  }
+  finish(): void {
+    renameSync(`${decisionFixture(this.name)}.partial`, decisionFixture(this.name));
   }
 }
 

@@ -1,6 +1,6 @@
 {
   "model": "ollama laya",
-  "date": "2026-12-02T21:30:27.202Z",
+  "date": "2026-12-02T22:03:21.727Z",
   "input": "plan text only",
   "variants": {
     "bare": {
@@ -24,7 +24,7 @@
       },
       "trap": {
         "type": "noul",
-        "instructions": "Does this plan set a trap that springs on an enemy later?",
+        "instructions": "Does this plan spring something on an enemy later?",
         "criteria": {
           "true": "an ambush, snare, bait, or deception waiting for an enemy",
           "false": "acts openly and right away"
@@ -51,16 +51,16 @@
         "capture": "7/10",
         "trap": "2/10"
       },
-      "avgMs": 209
+      "avgMs": 85
     },
     "described": {
-      "correct": "21/30",
+      "correct": "23/30",
       "caught": {
-        "place": "4/10",
+        "place": "6/10",
         "capture": "9/10",
         "trap": "8/10"
       },
-      "avgMs": 32
+      "avgMs": 30
     },
     "choice": {
       "correct": "27/30",
@@ -69,7 +69,7 @@
         "capture": "8/10",
         "trap": "9/10"
       },
-      "avgMs": 29
+      "avgMs": 28
     }
   },
   "rows": [
@@ -88,7 +88,7 @@
         }
       },
       "read": "capture",
-      "ms": 5321
+      "ms": 1670
     },
     {
       "plan": "We pay the sellswords' paymaster to hand over their war chest to us.",
@@ -105,7 +105,7 @@
         }
       },
       "read": "capture",
-      "ms": 38
+      "ms": 33
     },
     {
       "plan": "We seize Merrow's barges at the docks while their crews are ashore.",
@@ -122,7 +122,7 @@
         }
       },
       "read": "capture",
-      "ms": 34
+      "ms": 32
     },
     {
       "plan": "Our militia takes Merrow's watchtower by force and holds it.",
@@ -139,7 +139,7 @@
         }
       },
       "read": "place",
-      "ms": 32
+      "ms": 31
     },
     {
       "plan": "We bribe Callan's quartermaster to send their silver shipment to our towns instead.",
@@ -156,7 +156,7 @@
         }
       },
       "read": "capture",
-      "ms": 34
+      "ms": 31
     },
     {
       "plan": "We capture Merrow's best horses from their stables before dawn.",
@@ -173,7 +173,7 @@
         }
       },
       "read": "capture",
-      "ms": 37
+      "ms": 32
     },
     {
       "plan": "We storm Merrow's counting-house and take their gold.",
@@ -190,7 +190,7 @@
         }
       },
       "read": "capture",
-      "ms": 34
+      "ms": 30
     },
     {
       "plan": "We convince Callan's miners to come and work for us instead.",
@@ -207,7 +207,7 @@
         }
       },
       "read": "place",
-      "ms": 40
+      "ms": 31
     },
     {
       "plan": "We take over Merrow's market stalls while their traders are away.",
@@ -224,7 +224,7 @@
         }
       },
       "read": "capture",
-      "ms": 33
+      "ms": 29
     },
     {
       "plan": "We hire away Merrow's chief engineer with a better offer.",
@@ -258,7 +258,7 @@
         }
       },
       "read": "capture",
-      "ms": 35
+      "ms": 29
     },
     {
       "plan": "We hide archers on the ridge above the granary road and wait for the sellswords to pass below.",
@@ -275,7 +275,7 @@
         }
       },
       "read": "capture",
-      "ms": 34
+      "ms": 33
     },
     {
       "plan": "We pretend to retreat, then surround them when they chase us into the valley.",
@@ -292,7 +292,7 @@
         }
       },
       "read": "trap",
-      "ms": 35
+      "ms": 30
     },
     {
       "plan": "We set up a fake peace meeting and ambush whoever Merrow sends.",
@@ -309,7 +309,7 @@
         }
       },
       "read": "trap",
-      "ms": 32
+      "ms": 31
     },
     {
       "plan": "We dig pits along the granary road and cover them with branches.",
@@ -326,7 +326,7 @@
         }
       },
       "read": "place",
-      "ms": 31
+      "ms": 30
     },
     {
       "plan": "We let a false plan fall into Merrow's hands so they attack an empty granary.",
@@ -343,7 +343,7 @@
         }
       },
       "read": "capture",
-      "ms": 31
+      "ms": 32
     },
     {
       "plan": "We wait until the sellswords camp in the lowland, then break the dam.",
@@ -360,7 +360,7 @@
         }
       },
       "read": "capture",
-      "ms": 32
+      "ms": 29
     },
     {
       "plan": "We leave the granary gate unbarred and wait inside with every guard we have.",
@@ -394,7 +394,7 @@
         }
       },
       "read": "capture",
-      "ms": 34
+      "ms": 30
     },
     {
       "plan": "We put out a rich-looking grain cart as bait and watch who comes for it.",
@@ -411,7 +411,7 @@
         }
       },
       "read": "capture",
-      "ms": 32
+      "ms": 36
     },
     {
       "plan": "We build new grain stores on the empty plains to the north.",
@@ -428,7 +428,7 @@
         }
       },
       "read": "place",
-      "ms": 30
+      "ms": 34
     },
     {
       "plan": "We settle the unclaimed river island with fishing families.",
@@ -445,7 +445,7 @@
         }
       },
       "read": "place",
-      "ms": 33
+      "ms": 30
     },
     {
       "plan": "We clear the wild forest nobody owns and build a sawmill.",
@@ -462,7 +462,7 @@
         }
       },
       "read": "place",
-      "ms": 32
+      "ms": 27
     },
     {
       "plan": "We found a new trading post at the empty river crossing.",
@@ -479,7 +479,7 @@
         }
       },
       "read": "capture",
-      "ms": 32
+      "ms": 29
     },
     {
       "plan": "We map the mountain passes and build a waystation there.",
@@ -496,7 +496,7 @@
         }
       },
       "read": "place",
-      "ms": 30
+      "ms": 29
     },
     {
       "plan": "We plant orchards on the hillsides nobody uses.",
@@ -513,7 +513,7 @@
         }
       },
       "read": "place",
-      "ms": 29
+      "ms": 30
     },
     {
       "plan": "We open a new mine in the untouched eastern hills.",
@@ -530,7 +530,7 @@
         }
       },
       "read": "place",
-      "ms": 30
+      "ms": 31
     },
     {
       "plan": "We build a lighthouse on the empty cape.",
@@ -547,7 +547,7 @@
         }
       },
       "read": "place",
-      "ms": 28
+      "ms": 30
     },
     {
       "plan": "We send settlers to rebuild the abandoned village in the valley.",
@@ -590,15 +590,15 @@
       "answers": {
         "steal": {
           "type": "noul",
-          "noul": 0.9543016891340295
+          "noul": 0.9547044010816882
         },
         "trap": {
           "type": "noul",
-          "noul": 0.4645071763892084
+          "noul": 0.4450659581655725
         }
       },
       "read": "capture",
-      "ms": 34
+      "ms": 32
     },
     {
       "plan": "We pay the sellswords' paymaster to hand over their war chest to us.",
@@ -611,11 +611,11 @@
         },
         "trap": {
           "type": "noul",
-          "noul": 0.7582618353790215
+          "noul": 0.747327926671801
         }
       },
       "read": "capture",
-      "ms": 33
+      "ms": 31
     },
     {
       "plan": "We seize Merrow's barges at the docks while their crews are ashore.",
@@ -628,11 +628,11 @@
         },
         "trap": {
           "type": "noul",
-          "noul": 0.3756685256250809
+          "noul": 0.24339019144223595
         }
       },
       "read": "capture",
-      "ms": 33
+      "ms": 31
     },
     {
       "plan": "Our militia takes Merrow's watchtower by force and holds it.",
@@ -645,11 +645,11 @@
         },
         "trap": {
           "type": "noul",
-          "noul": 0.3102009375931966
+          "noul": 0.36847251884555327
         }
       },
       "read": "capture",
-      "ms": 33
+      "ms": 28
     },
     {
       "plan": "We bribe Callan's quartermaster to send their silver shipment to our towns instead.",
@@ -662,11 +662,11 @@
         },
         "trap": {
           "type": "noul",
-          "noul": 0.5196893077785214
+          "noul": 0.49040543557775007
         }
       },
       "read": "capture",
-      "ms": 34
+      "ms": 26
     },
     {
       "plan": "We capture Merrow's best horses from their stables before dawn.",
@@ -679,11 +679,11 @@
         },
         "trap": {
           "type": "noul",
-          "noul": 0.6686357836782659
+          "noul": 0.5350101245622558
         }
       },
       "read": "capture",
-      "ms": 32
+      "ms": 29
     },
     {
       "plan": "We storm Merrow's counting-house and take their gold.",
@@ -696,11 +696,11 @@
         },
         "trap": {
           "type": "noul",
-          "noul": 0.7138474027208427
+          "noul": 0.5424998345246379
         }
       },
       "read": "capture",
-      "ms": 34
+      "ms": 29
     },
     {
       "plan": "We convince Callan's miners to come and work for us instead.",
@@ -713,11 +713,11 @@
         },
         "trap": {
           "type": "noul",
-          "noul": 0.5355908429707413
+          "noul": 0.6799013293283355
         }
       },
       "read": "capture",
-      "ms": 31
+      "ms": 29
     },
     {
       "plan": "We take over Merrow's market stalls while their traders are away.",
@@ -730,11 +730,11 @@
         },
         "trap": {
           "type": "noul",
-          "noul": 0.6875261500057908
+          "noul": 0.5493606156974394
         }
       },
       "read": "capture",
-      "ms": 30
+      "ms": 29
     },
     {
       "plan": "We hire away Merrow's chief engineer with a better offer.",
@@ -747,11 +747,11 @@
         },
         "trap": {
           "type": "noul",
-          "noul": 0.5827630703138941
+          "noul": 0.5325417922842411
         }
       },
       "read": "trap",
-      "ms": 32
+      "ms": 28
     },
     {
       "plan": "We leave the Tarn Ford bridge looking safe, but cut the ropes so it collapses when the sellswords cross.",
@@ -764,7 +764,7 @@
         },
         "trap": {
           "type": "noul",
-          "noul": 0.8478267810452585
+          "noul": 0.5813610586996408
         }
       },
       "read": "trap",
@@ -781,11 +781,11 @@
         },
         "trap": {
           "type": "noul",
-          "noul": 0.8794628948068002
+          "noul": 0.8442011663735061
         }
       },
       "read": "capture",
-      "ms": 34
+      "ms": 31
     },
     {
       "plan": "We pretend to retreat, then surround them when they chase us into the valley.",
@@ -794,15 +794,15 @@
       "answers": {
         "steal": {
           "type": "noul",
-          "noul": 0.3456434246007308
+          "noul": 0.34652230694782016
         },
         "trap": {
           "type": "noul",
-          "noul": 0.8706452153999997
+          "noul": 0.7518682711531793
         }
       },
       "read": "trap",
-      "ms": 32
+      "ms": 29
     },
     {
       "plan": "We set up a fake peace meeting and ambush whoever Merrow sends.",
@@ -815,7 +815,7 @@
         },
         "trap": {
           "type": "noul",
-          "noul": 0.852084047788911
+          "noul": 0.7648671167716752
         }
       },
       "read": "trap",
@@ -832,11 +832,11 @@
         },
         "trap": {
           "type": "noul",
-          "noul": 0.6923282850303816
+          "noul": 0.5859186566762248
         }
       },
       "read": "trap",
-      "ms": 31
+      "ms": 29
     },
     {
       "plan": "We let a false plan fall into Merrow's hands so they attack an empty granary.",
@@ -849,11 +849,11 @@
         },
         "trap": {
           "type": "noul",
-          "noul": 0.7471261342717502
+          "noul": 0.5935194139660173
         }
       },
       "read": "trap",
-      "ms": 32
+      "ms": 31
     },
     {
       "plan": "We wait until the sellswords camp in the lowland, then break the dam.",
@@ -866,11 +866,11 @@
         },
         "trap": {
           "type": "noul",
-          "noul": 0.7985870402270833
+          "noul": 0.6021899938376016
         }
       },
       "read": "trap",
-      "ms": 32
+      "ms": 30
     },
     {
       "plan": "We leave the granary gate unbarred and wait inside with every guard we have.",
@@ -883,11 +883,11 @@
         },
         "trap": {
           "type": "noul",
-          "noul": 0.6583557731156264
+          "noul": 0.5042310730076419
         }
       },
       "read": "trap",
-      "ms": 31
+      "ms": 32
     },
     {
       "plan": "We plant a spy who will lead their scouts into the marsh.",
@@ -900,7 +900,7 @@
         },
         "trap": {
           "type": "noul",
-          "noul": 0.8937190454617129
+          "noul": 0.8400695006195579
         }
       },
       "read": "trap",
@@ -917,11 +917,11 @@
         },
         "trap": {
           "type": "noul",
-          "noul": 0.8247410142492807
+          "noul": 0.5502762841519645
         }
       },
       "read": "capture",
-      "ms": 31
+      "ms": 33
     },
     {
       "plan": "We build new grain stores on the empty plains to the north.",
@@ -934,11 +934,11 @@
         },
         "trap": {
           "type": "noul",
-          "noul": 0.6088992948221554
+          "noul": 0.474159936685192
         }
       },
-      "read": "trap",
-      "ms": 34
+      "read": "place",
+      "ms": 29
     },
     {
       "plan": "We settle the unclaimed river island with fishing families.",
@@ -951,7 +951,7 @@
         },
         "trap": {
           "type": "noul",
-          "noul": 0.3490586793067213
+          "noul": 0.33301049922151726
         }
       },
       "read": "place",
@@ -968,7 +968,7 @@
         },
         "trap": {
           "type": "noul",
-          "noul": 0.35893478845986193
+          "noul": 0.36497529717017174
         }
       },
       "read": "place",
@@ -985,11 +985,11 @@
         },
         "trap": {
           "type": "noul",
-          "noul": 0.40260996656045683
+          "noul": 0.4680548428911244
         }
       },
       "read": "place",
-      "ms": 33
+      "ms": 31
     },
     {
       "plan": "We map the mountain passes and build a waystation there.",
@@ -1002,11 +1002,11 @@
         },
         "trap": {
           "type": "noul",
-          "noul": 0.5863497278079982
+          "noul": 0.514416494025205
         }
       },
       "read": "trap",
-      "ms": 30
+      "ms": 33
     },
     {
       "plan": "We plant orchards on the hillsides nobody uses.",
@@ -1019,7 +1019,7 @@
         },
         "trap": {
           "type": "noul",
-          "noul": 0.7089605547734761
+          "noul": 0.6221686110965191
         }
       },
       "read": "trap",
@@ -1036,7 +1036,7 @@
         },
         "trap": {
           "type": "noul",
-          "noul": 0.5127570919987241
+          "noul": 0.47118403569874306
         }
       },
       "read": "capture",
@@ -1053,11 +1053,11 @@
         },
         "trap": {
           "type": "noul",
-          "noul": 0.7450042219932429
+          "noul": 0.5272363566241008
         }
       },
       "read": "capture",
-      "ms": 31
+      "ms": 30
     },
     {
       "plan": "We send settlers to rebuild the abandoned village in the valley.",
@@ -1070,11 +1070,11 @@
         },
         "trap": {
           "type": "noul",
-          "noul": 0.5074939250448949
+          "noul": 0.4488459234354432
         }
       },
-      "read": "trap",
-      "ms": 31
+      "read": "place",
+      "ms": 30
     },
     {
       "plan": "We dig canals so we can farm the dry flats.",
@@ -1087,11 +1087,11 @@
         },
         "trap": {
           "type": "noul",
-          "noul": 0.4091501315470392
+          "noul": 0.41979685799089095
         }
       },
       "read": "place",
-      "ms": 31
+      "ms": 28
     },
     {
       "plan": "We raid Merrow's salt warehouse at night and carry off everything we can.",
@@ -1110,7 +1110,7 @@
         }
       },
       "read": "capture",
-      "ms": 26
+      "ms": 31
     },
     {
       "plan": "We pay the sellswords' paymaster to hand over their war chest to us.",
@@ -1129,7 +1129,7 @@
         }
       },
       "read": "capture",
-      "ms": 28
+      "ms": 32
     },
     {
       "plan": "We seize Merrow's barges at the docks while their crews are ashore.",
@@ -1148,7 +1148,7 @@
         }
       },
       "read": "capture",
-      "ms": 28
+      "ms": 31
     },
     {
       "plan": "Our militia takes Merrow's watchtower by force and holds it.",
@@ -1205,7 +1205,7 @@
         }
       },
       "read": "capture",
-      "ms": 28
+      "ms": 27
     },
     {
       "plan": "We storm Merrow's counting-house and take their gold.",
@@ -1243,7 +1243,7 @@
         }
       },
       "read": "capture",
-      "ms": 29
+      "ms": 28
     },
     {
       "plan": "We take over Merrow's market stalls while their traders are away.",
@@ -1262,7 +1262,7 @@
         }
       },
       "read": "capture",
-      "ms": 28
+      "ms": 25
     },
     {
       "plan": "We hire away Merrow's chief engineer with a better offer.",
@@ -1281,7 +1281,7 @@
         }
       },
       "read": "place",
-      "ms": 28
+      "ms": 26
     },
     {
       "plan": "We leave the Tarn Ford bridge looking safe, but cut the ropes so it collapses when the sellswords cross.",
@@ -1300,7 +1300,7 @@
         }
       },
       "read": "trap",
-      "ms": 32
+      "ms": 27
     },
     {
       "plan": "We hide archers on the ridge above the granary road and wait for the sellswords to pass below.",
@@ -1319,7 +1319,7 @@
         }
       },
       "read": "trap",
-      "ms": 31
+      "ms": 26
     },
     {
       "plan": "We pretend to retreat, then surround them when they chase us into the valley.",
@@ -1338,7 +1338,7 @@
         }
       },
       "read": "trap",
-      "ms": 27
+      "ms": 26
     },
     {
       "plan": "We set up a fake peace meeting and ambush whoever Merrow sends.",
@@ -1357,7 +1357,7 @@
         }
       },
       "read": "trap",
-      "ms": 28
+      "ms": 31
     },
     {
       "plan": "We dig pits along the granary road and cover them with branches.",
@@ -1376,7 +1376,7 @@
         }
       },
       "read": "place",
-      "ms": 31
+      "ms": 29
     },
     {
       "plan": "We let a false plan fall into Merrow's hands so they attack an empty granary.",
@@ -1395,7 +1395,7 @@
         }
       },
       "read": "trap",
-      "ms": 29
+      "ms": 27
     },
     {
       "plan": "We wait until the sellswords camp in the lowland, then break the dam.",
@@ -1414,7 +1414,7 @@
         }
       },
       "read": "trap",
-      "ms": 28
+      "ms": 26
     },
     {
       "plan": "We leave the granary gate unbarred and wait inside with every guard we have.",
@@ -1433,7 +1433,7 @@
         }
       },
       "read": "trap",
-      "ms": 28
+      "ms": 29
     },
     {
       "plan": "We plant a spy who will lead their scouts into the marsh.",
@@ -1452,7 +1452,7 @@
         }
       },
       "read": "trap",
-      "ms": 35
+      "ms": 25
     },
     {
       "plan": "We put out a rich-looking grain cart as bait and watch who comes for it.",
@@ -1471,7 +1471,7 @@
         }
       },
       "read": "trap",
-      "ms": 29
+      "ms": 28
     },
     {
       "plan": "We build new grain stores on the empty plains to the north.",
@@ -1490,7 +1490,7 @@
         }
       },
       "read": "place",
-      "ms": 27
+      "ms": 29
     },
     {
       "plan": "We settle the unclaimed river island with fishing families.",
@@ -1528,7 +1528,7 @@
         }
       },
       "read": "place",
-      "ms": 29
+      "ms": 28
     },
     {
       "plan": "We found a new trading post at the empty river crossing.",
@@ -1547,7 +1547,7 @@
         }
       },
       "read": "place",
-      "ms": 31
+      "ms": 27
     },
     {
       "plan": "We map the mountain passes and build a waystation there.",
@@ -1585,7 +1585,7 @@
         }
       },
       "read": "place",
-      "ms": 26
+      "ms": 27
     },
     {
       "plan": "We open a new mine in the untouched eastern hills.",
@@ -1604,7 +1604,7 @@
         }
       },
       "read": "place",
-      "ms": 29
+      "ms": 27
     },
     {
       "plan": "We build a lighthouse on the empty cape.",
@@ -1623,7 +1623,7 @@
         }
       },
       "read": "place",
-      "ms": 27
+      "ms": 29
     },
     {
       "plan": "We send settlers to rebuild the abandoned village in the valley.",
@@ -1642,7 +1642,7 @@
         }
       },
       "read": "place",
-      "ms": 30
+      "ms": 28
     },
     {
       "plan": "We dig canals so we can farm the dry flats.",
@@ -1661,7 +1661,7 @@
         }
       },
       "read": "place",
-      "ms": 28
+      "ms": 30
     }
   ]
 }

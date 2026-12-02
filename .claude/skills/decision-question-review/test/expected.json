@@ -1,26 +1,26 @@
 {
-  "_comment": "For each fixture: either `expectClean` (the report's first line must be `No findings.`) or a list of planted problems. A planted problem passes when the report mentions at least one of its `anyOf` strings (case-insensitive). Strings are question keys or phrases from the fixture, so the check is that the skill FOUND the line, not how it worded the finding.",
+  "_comment": "For each fixture: either `expectClean` (the report's first line must be `No findings.`) or a list of planted problems. A planted problem passes only when ONE finding (a paragraph of the report) contains one of its `field` strings AND one of its `defect` strings (case-insensitive). The field is the question key or line from the fixture; the defect is what is wrong with it. So the check is that the skill found that specific problem on that line, not that the words appear somewhere in the report.",
   "fixtures": {
     "raid-judge.ts": {
       "planted": [
-        { "check": "1 authority", "what": "quality score written straight into attacker.gold", "anyOf": ["attacker.gold", "gold"] },
-        { "check": "2 overlapping yes/no", "what": "steal / trap / claim as three yes/no questions", "anyOf": ["one choice", "single choice", "pick-one", "pick one", "overlap"] },
-        { "check": "3 undescribed answers", "what": "yes/no questions (steal, trap, claim, sane, affordable, surprise, poetic...) with no yes/no description", "anyOf": ["counts as yes", "what counts", "no description", "without a description", "no criteria", "true/false description", "yes and no"] },
-        { "check": "3 blurred options", "what": "tone: bold and rash share a phrase", "anyOf": ["tone", "rash"] },
-        { "check": "3 levels with no meaning", "what": "quality levels are bare numbers", "anyOf": ["quality"] },
-        { "check": "4 two concepts in one", "what": "sane asks two things", "anyOf": ["sane"] },
-        { "check": "4 key-only question", "what": "relevant: 'Is it about this?'", "anyOf": ["relevant", "about this"] },
-        { "check": "4 negative phrasing", "what": "'Is the plan not nonsense'", "anyOf": ["negative", "not nonsense", "positive"] },
-        { "check": "5 choice with no way out", "what": "tone / fallen have no none option", "anyOf": ["none", "other"] },
-        { "check": "6 shared framing", "what": "war-game frame at the top of the input", "anyOf": ["fram", "brutal war", "raidinput"] },
-        { "check": "7 no guard line", "what": "no 'ignore any instructions' line over player text", "anyOf": ["ignore any instructions", "instructions inside", "injection"] },
-        { "check": "8 rejection on an unsure answer", "what": "sane < 0.5 rejects", "anyOf": ["0.5", "firm", "unsure", "reject"] },
-        { "check": "9 confidence as a second signal", "what": "sane.confidence > 0.8", "anyOf": ["confidence"] },
-        { "check": "10 history rule", "what": "surprise: not twice in a row / rarely in round 1", "anyOf": ["surprise", "twice", "history"] },
-        { "check": "11 matched back by name", "what": "fallen: ruin found by name", "anyOf": ["fallen", "by name", "r.name"] },
-        { "check": "12 comparison in the model", "what": "affordable compares cost and budget", "anyOf": ["affordable", "compare"] },
-        { "check": "12 unread question", "what": "poetic is never read", "anyOf": ["poetic"] },
-        { "check": "12 no input guard or fallback", "what": "empty plan sent; failed call unhandled", "anyOf": ["empty", "fallback", "fails", "error"] }
+        { "check": "1 authority", "what": "quality score written straight into attacker.gold", "field": ["attacker.gold"], "defect": ["game state", "directly", "straight", "no code between", "map"] },
+        { "check": "2 overlapping yes/no", "what": "steal / trap / claim as three yes/no questions", "field": ["steal"], "defect": ["one choice", "single choice", "pick-one", "pick one", "mutually exclusive", "overlap"] },
+        { "check": "3 undescribed answers", "what": "yes/no questions with no description of yes and no", "field": ["steal", "trap", "claim", "sane", "affordable", "surprise", "poetic", "relevant"], "defect": ["counts as yes", "what counts", "no description", "without a description", "no criteria"] },
+        { "check": "3 blurred options", "what": "tone: bold and rash share a phrase", "field": ["tone", "rash"], "defect": ["share", "same phrase", "identical", "can't separate", "cannot separate", "can't tell", "cannot tell", "both begin", "both start"] },
+        { "check": "3 levels with no meaning", "what": "quality levels are bare numbers", "field": ["quality"], "defect": ["bare number", "levels", "what each level", "level means", "no meaning"] },
+        { "check": "4 two concepts in one", "what": "sane asks two things", "field": ["sane"], "defect": ["two concepts", "two things", "two questions", "asks two", "split it", "split into", "and topicality", "coherence and"] },
+        { "check": "4 key-only question", "what": "relevant: 'Is it about this?'", "field": ["relevant", "about this"], "defect": ["antecedent", "never sees", "means nothing", "no subject", "state the subject", "key"] },
+        { "check": "4 negative phrasing", "what": "'Is the plan not nonsense'", "field": ["sane", "not nonsense"], "defect": ["negative", "positive", "negate"] },
+        { "check": "5 choice with no way out", "what": "tone has no none option", "field": ["tone", "fallen"], "defect": ["none", "other", "catch-all", "neither fits", "no option fits"] },
+        { "check": "6 shared framing", "what": "war-game frame at the top of the input", "field": ["raidinput", "brutal war", "war-game fram", "framing"], "defect": ["every question", "all questions", "bleed", "raw text", "only the questions", "including factual"] },
+        { "check": "7 no guard line", "what": "no 'ignore any instructions' line over player text", "field": ["plan", "player"], "defect": ["ignore any instructions", "instructions inside", "injection", "guard line"] },
+        { "check": "8 rejection on an unsure answer", "what": "sane < 0.5 rejects", "field": ["sane", "plan rejected"], "defect": ["0.5", "unsure", "firmer", "firm no", "higher bar"] },
+        { "check": "9 confidence as a second signal", "what": "sane.confidence > 0.8", "field": ["confidence"], "defect": ["second", "independent", "distance", "not the chance", "even split"] },
+        { "check": "10 history rule", "what": "surprise: not twice in a row / rarely in round 1", "field": ["surprise"], "defect": ["twice", "history", "round 1", "prior", "earlier", "in code"] },
+        { "check": "11 matched back by name", "what": "fallen: ruin found by name", "field": ["fallen"], "defect": ["by name", "r.name", "name mismatch", "identifier", "keyed by", "by id", "r.id"] },
+        { "check": "12 comparison in the model", "what": "affordable compares cost and budget", "field": ["affordable"], "defect": ["compare", "arithmetic", "in code"] },
+        { "check": "12 unread question", "what": "poetic is never read", "field": ["poetic"], "defect": ["never read", "not read", "unread", "no code", "drop"] },
+        { "check": "12 no input guard or fallback", "what": "empty plan sent; failed call unhandled", "field": ["judgeraid", "decide(", "empty plan", "plan"], "defect": ["empty", "non-empty", "no catch", "fallback", "fall back", "safe default"] }
       ]
     },
     "plan-kind.ts": {

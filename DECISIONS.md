@@ -55,11 +55,11 @@ This is the reverse of the chat-model workaround in entry 8. Yes/no was a way ar
 
 ```
 two yes/no, bare         ██████████████████············  18 of 30
-two yes/no, described    █████████████████████·········  21 of 30
+two yes/no, described    ███████████████████████·······  23 of 30
 one choice, described    ███████████████████████████···  27 of 30
 ```
 
-*The lighthouse plan shows why: described as two yes/no questions it scored 0.75 "takes something" and 0.75 "sets a trap", and was read as a steal; asked as one choice, "claim" scored 0.91.*
+*The lighthouse plan shows why: as two described yes/no questions, both said yes (0.75 "takes something", 0.53 "springs something"), and it was read as a steal; asked as one choice, "claim" scored 0.91.*
 
 ---
 
@@ -71,7 +71,7 @@ one choice, described    ██████████████████�
 
 **Check.** Re-run the labelled set after the change, and look at *every* option, not just the one you were fixing.
 
-*Evidence: **reproduced here**, and mixed. Describing the two yes/no questions took traps from 2 to 8 of 10 and steals from 7 to 9, but claims fell from 9 to 4: the descriptions made both questions easier to say yes to. Descriptions help; they don't fix questions that overlap (D2).*
+*Evidence: **reproduced here**, and mixed. Same 30 plans, same question text word for word; the only change is a one-line description of yes and of no on each question. Traps caught went from 2 to 8 of 10 and steals from 7 to 9, but claims fell from 9 to 6: the descriptions made both questions easier to say yes to. Overall 18 → 23 of 30. Descriptions help; they don't fix questions that overlap (D2).*
 
 ---
 

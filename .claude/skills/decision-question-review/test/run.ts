@@ -6,8 +6,8 @@
  * (`claude -p "/decision-question-review <file>"`), saves the report, and
  * checks it against ./expected.json:
  *
- *   - raid-judge.ts plants one instance of every check in the skill. The
- *     report must mention each planted line (by field name or phrase).
+ *   - raid-judge.ts plants one instance of every check in the skill. Each
+ *     planted problem must be named in ONE finding: its field and its defect.
  *   - plan-kind.ts follows every pattern. The report's first line
  *     must be "No findings." (the skill promises that).
  *
@@ -33,7 +33,15 @@ const SKILL = "decision-question-review";
 const DIR = `.claude/skills/${SKILL}/test`;
 const REPORTS = join(DIR, "reports");
 
-interface Planted { check: string; what: string; anyOf: string[] }
+/**
+ * A planted problem counts as found only when ONE finding (a paragraph of
+ * the report) names both the affected field (any of `field`) and the
+ * specific defect (any of `defect`). A field mentioned in one finding and a
+ * defect word in another earns nothing: e.g. `quality` in the "writes a
+ * score into game state" finding must not also pass "rating levels have no
+ * meaning".
+ */
+interface Planted { check: string; what: string; field: string[]; defect: string[] }
 interface Expected { fixtures: Record<string, { expectClean?: boolean; planted?: Planted[] }> }
 
 if (!existsSync(`.claude/skills/${SKILL}/SKILL.md`)) {
@@ -96,11 +104,18 @@ for (const [fixture, spec] of Object.entries(expected.fixtures)) {
     continue;
   }
 
+  // One finding = one paragraph (the report separates findings by blank lines).
+  const findings = lower.split(/\n\s*\n/).map((b) => b.trim()).filter(Boolean);
   for (const p of spec.planted ?? []) {
-    const hit = p.anyOf.find((s) => lower.includes(s.toLowerCase()));
-    const ok = hit !== undefined;
-    if (!ok) failures++;
-    console.log(`  ${ok ? "ok  " : "MISS"} ${p.check.padEnd(36)} ${p.what}${ok ? `  (matched "${hit}")` : ""}`);
+    let hit: { field: string; defect: string; n: number } | undefined;
+    findings.some((block, n) => {
+      const field = p.field.find((s) => block.includes(s.toLowerCase()));
+      const defect = p.defect.find((s) => block.includes(s.toLowerCase()));
+      if (field && defect) hit = { field, defect, n: n + 1 };
+      return hit !== undefined;
+    });
+    if (!hit) failures++;
+    console.log(`  ${hit ? "ok  " : "MISS"} ${p.check.padEnd(36)} ${p.what}${hit ? `  (paragraph ${hit.n}: "${hit.field}" + "${hit.defect}")` : ""}`);
   }
 }
 

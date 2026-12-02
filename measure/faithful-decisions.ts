@@ -47,7 +47,9 @@ export const VARIANTS: Record<"bare" | "described" | "choice", Record<string, De
     },
     trap: {
       type: "noul",
-      instructions: "Does this plan set a trap that springs on an enemy later?",
+      // Same question text as `bare`, word for word: only the descriptions
+      // change between the two, so the gap is theirs alone.
+      instructions: "Does this plan spring something on an enemy later?",
       criteria: {
         true: "an ambush, snare, bait, or deception waiting for an enemy",
         false: "acts openly and right away",

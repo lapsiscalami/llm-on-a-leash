@@ -84,6 +84,8 @@ async function main() {
     }
     console.log("");
   }
+  // Every call succeeded: a --record run now replaces the fixture.
+  decider.finish?.();
 
   console.log(
     "What changed between the three:\n" +
