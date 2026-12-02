@@ -4,7 +4,7 @@ Guidance for Claude Code (claude.ai/code) working in this repository.
 
 ## What this repo is
 
-Companion code for two blog posts about running LLM games on **small models**: "Keeping the LLM on a Leash" (https://nextoath.ai/blog/llm-on-a-leash) and "Small Tricks for Small Models" (https://nextoath.ai/blog/small-model-tricks), published 2026-11-18. The posts live in the NextOath site repo; `drafts/` here is a gitignored local folder for writing them. Once published, a post's numbers are fixed: if a re-measure changes them, the post needs an update too. It exists to be read alongside the posts and to let readers reproduce every number in them.
+Companion code for two blog posts about running LLM games on **small models**: "Keeping the LLM on a Leash" (https://nextoath.ai/blog/llm-on-a-leash) and "Small Tricks for Small Models" (https://nextoath.ai/blog/small-model-tricks), published 2026-11-18. The posts live in the NextOath site repo; `drafts/` here is a gitignored local folder for writing them. Each measurement is a point in time: a re-run (a new model build, driver or setting) is a new data set, not an update to the old one, and the posts report the run they were written from. It exists to be read alongside the posts and to let readers reproduce every number in them.
 
 It is **not** a library.
 
@@ -56,7 +56,7 @@ npm run test:skill                          # the review skill vs planted fixtur
 npm run test:pin                            # the pin-the-fix skill: writes a fence in a scratch copy, then mutates the file to check it
 ```
 
-When editing the review skill's `SKILL.md`, keep the `No findings.` first-line contract and re-run `npm run test:skill`. If you add a check to the skill, plant an instance of it in `test/fixtures/judge-prompt.ts` and an entry in `test/expected.json`. When editing the pin-the-fix skill, keep the `Pinned: <id>` first-line contract and re-run `npm run test:pin`; a new kind of fence gets a case in its `test/expected.json` with mutations that must fire and ones that must stay quiet.
+When editing the review skill's `SKILL.md`, keep the `No findings.` first-line contract and re-run `npm run test:skill`. Its checks carry an evidence label and a link to their PATTERNS.md entry, not the numbers, so the figures live in one place. If you add a check to the skill, plant an instance of it in `test/fixtures/judge-prompt.ts` and an entry in `test/expected.json`. When editing the pin-the-fix skill, keep the `Pinned: <id>` first-line contract and re-run `npm run test:pin`; a new kind of fence gets a case in its `test/expected.json` with mutations that must fire and ones that must stay quiet.
 
 Result files are named by model. The saved Gemma 4 E4B runs record `backend: falcon` inside the JSON (a hosted copy of the same model); the documented way to reproduce them is `gemma4:e4b` through Ollama, and reader-facing docs don't mention any other route. The temperature check (`TEMPERATURE=0.1 npx tsx measure/faithful.ts`) writes to `measure/results/faithful/temperature/` so it doesn't show up as a fourth model in the report.
 

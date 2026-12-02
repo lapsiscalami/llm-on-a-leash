@@ -170,11 +170,9 @@ npx ast-grep scan                          # the real file, as it is now, is cle
 
 If the test fails, fix the rule. Never delete or weaken a case to make it pass. If `scan` fires on the current file, your pattern doesn't match the real line; re-read the line and fix the pattern.
 
-When both pass, write nothing about it: no "Both pass.", no "both green", no "5 cases pass, scan clean", not even one word. The report below is the only output after the commands, and its first line is what says they passed.
-
 ## 6. Report
 
-The very first line of your reply is `Pinned: <id>`, with nothing before it: no "Both pass.", no "Done.", no "report follows", no heading. That line *is* the statement that both commands passed; anything written above it breaks the tools that read the first line, including this skill's own test harness. Then, briefly:
+After the commands, your reply is this report and nothing else. Its first line is `Pinned: <id>`, with nothing above it (no summary of the run, no heading): that line is the statement that both commands passed, and the tools that read the reply, this skill's test harness included, check only the first line. Then, briefly:
 
 - the two file paths
 - what the fence catches (deletion, weakening, the guard moving to another function) and what it stays quiet on (comments, formatting)
