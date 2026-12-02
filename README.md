@@ -19,6 +19,14 @@ OLLAMA_MODEL=llama3.1:8b npx tsx measure/faithful.ts  # you may set your model n
 npm run report                                        # your model appears next to mine
 ```
 
+To try the decision model (Ollama 0.40+):
+
+```bash
+ollama pull laya                 # a 421M open decision model, ~844 MB
+npm run demo:decide -- --live    # the entry-8 plans, three ways of asking
+npm run measure:decisions        # saves the run; npm run report shows it as section 11
+```
+
 To run all tests:
 
 ```bash
@@ -73,16 +81,18 @@ How many of 10 strong answers the judge scored 4 of 5 or better. A fair judge wo
 
 Same answers judged both ways, counting criteria passed of 5: E2B 2 rose, 0 fell, net +4 (*p* 0.25); Llama 3.1 1 rose, 1 fell, net 0 (*p* 0.75); E4B none moved. E2B's gain is consistent in direction, but 10 answers are too few to rule out luck. It didn't make the judge easier to please either: no weak answer reached 4 on any model. Test it on yours.
 
-Two more are measured and weaker: a forgiving parser rescued 40 of 260 answers on E4B and none on the other two (entry 4), and handing the judge an earlier call's guess pulled it toward the guess on both Gemmas but not firmly at 30 plans (entry 5). One is measured and did not hold: yes/no questions in place of a "pick one" field fixed one model and broke another (entry 8). The field guide has the full set, with evidence labels and numbers where measured, and the report prints every table.
+Two more are measured and weaker: a forgiving parser rescued 40 of 260 answers on E4B and none on the other two (entry 4), and handing the judge an earlier call's guess pulled it toward the guess on both Gemmas but not firmly at 30 plans (entry 5). One is measured and did not hold: yes/no questions in place of a "pick one" field fixed one model and broke another (entry 8). The fix that did hold was a different kind of model: a small open **decision model**, asked the same 30 plans as one described choice, got 27 right (entry 11 and [DECISIONS.md](DECISIONS.md)). The field guide has the full set, with evidence labels and numbers where measured, and the report prints every table.
 
 ## What's here
 
 | Path | What it is |
 |---|---|
 | [`PATTERNS.md`](PATTERNS.md) | **Start here.** The field guide: symptom, fix, how to check, and how much evidence is behind each entry. |
+| [`DECISIONS.md`](DECISIONS.md) | The decision-model guide: when to ask a model that returns a probability per answer instead of one that writes, and the patterns that go with it. |
 | [`measure/`](measure/) | The tests, the saved replies, and `npm run report`. |
-| [`demos/`](demos/) | Three runnable demos that replay recorded replies (`npm run demo:deck`, `demo:judge`, `demo:fences`; add `--live` to use your model). |
+| [`demos/`](demos/) | Four runnable demos that replay recorded replies (`npm run demo:deck`, `demo:judge`, `demo:fences`, `demo:decide`; add `--live` to use your model). |
 | [`.claude/skills/small-model-prompt-review/`](.claude/skills/small-model-prompt-review/SKILL.md) | A Claude Code skill that reviews a prompt and its parser against the guide. Copy it into your repo. |
+| [`.claude/skills/decision-question-review/`](.claude/skills/decision-question-review/SKILL.md) | A Claude Code skill that reviews a decision model's question set, and the code that uses the answers, against DECISIONS.md. |
 | [`.claude/skills/pin-the-fix/`](.claude/skills/pin-the-fix/SKILL.md) | A Claude Code skill that writes an ast-grep fence for a one-line fix, plus the test proving the fence fires. |
 
 ## How much to trust it

@@ -16,6 +16,8 @@ The reproduced tests use separate system and user messages, JSON mode, and tempe
 
 For an automated prompt review, see the [small-model prompt-review skill](.claude/skills/small-model-prompt-review/SKILL.md).
 
+For labels, yes/no gates, and ratings, entry 11 branches to [DECISIONS.md](DECISIONS.md), a separate guide to decision models.
+
 ---
 
 ## 0. Decide what the model is allowed to decide
@@ -196,6 +198,8 @@ This also creates an explicit precedence rule: an action that both steals and se
 
 *Evidence: **reproduced here**. The missing-category problem was observable; the yes/no workaround was model-dependent and is **not** a recommended default. See `npm run report`, section 8.*
 
+**Later.** A different kind of model did give a reliable result on the same 30 plans: a small decision model, asked one question with described options, classified 27 of 30. See [entry 11](#11-for-a-closed-answer-ask-a-decision-model).
+
 ---
 
 ## 9. Pin the fix
@@ -235,6 +239,20 @@ The first three measures can reduce the chance of a successful attack. **None is
 **Check.** Maintain representative injection attempts and test them end to end. Verify that they are rejected or handled as ordinary untrusted input, not obeyed as instructions. Then ask what a successful attack could *actually change*. Evaluate that worst case, not just whether the model refused the malicious text.
 
 *Evidence: **experience**. This defense-in-depth design has not been measured in this repository.*
+
+---
+
+## 11. For a closed answer, ask a decision model
+
+**Symptom.** A prompt asks a chat model to *decide* something closed—a category, a yes/no gate, a rating—and the application parses the word it writes. Entries 2, 3, 4, and 8 are all workarounds for that arrangement.
+
+**Fix.** Send closed questions to a **decision model**: it receives text and closed questions, and returns a probability for each answer in one pass, without generating text. Keep the chat model for prose, and have it write from the decision rather than make it. Code still decides what each answer means (entry 0).
+
+**Check.** Use the same labeled set as entry 8 and count results separately for each category.
+
+*Evidence: **reproduced here**. The 30 plans from entry 8, sent to `laya` (a 421M open decision model, through Ollama) as one question with three described options: 27 of 30, every claim correct, about 30 ms per plan. The best chat-model result in entry 8 was 26 of 30. See `npm run report`, section 11, and `npm run demo:decide`.*
+
+Decision models have their own patterns and failure modes. They are covered in **[DECISIONS.md](DECISIONS.md)**: one question instead of overlapping yes/no questions, describing what counts as yes, a firmer threshold for rejection than for a deduction, history rules kept in code, and more.
 
 ---
 

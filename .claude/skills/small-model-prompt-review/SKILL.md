@@ -8,18 +8,18 @@ allowed-tools: Read, Grep, Glob
 
 Review the prompt named in `$ARGUMENTS`, or ask which one. Read three things together: the **prompt text**, the **format example** it shows the model, and the **code that parses the reply**. Most small-model bugs live in the gap between those three.
 
-The patterns come from `PATTERNS.md` in the llm-on-a-leash repo. Each finding below says how much evidence backs it, so the user can weigh it.
+The patterns come from [`PATTERNS.md`](https://github.com/lapsiscalami/llm-on-a-leash/blob/master/PATTERNS.md) in the llm-on-a-leash repo. Each check below carries a short evidence label and links to its entry there, where the numbers live. Give the label with each finding so the user can weigh it; point to the entry if they want the figures.
 
 ## What to check
 
 ### 1. Authority: is the model deciding something code should?
 - Does any output field directly set state that must be consistent: a score, a winner, an inventory, a database value?
 - If yes, recommend the model return a bounded **word** that code maps to the outcome, or have code decide and the model only narrate.
-- *Design principle. Flag it clearly; it's the most expensive thing to get wrong.*
+- *Design principle (experience). Flag it clearly; it's the most expensive thing to get wrong. [Entry 0](https://github.com/lapsiscalami/llm-on-a-leash/blob/master/PATTERNS.md#0-decide-what-the-model-is-allowed-to-decide).*
 
 ### 2. Format example: does it show values or describe them? *(most common bug)*
 Flag each of these in the example the model sees:
-- **Concrete values in slots:** `"sentiment": "positive"`, `"ontopic": false`, `"score": 7`. Flag them as a *possible* source of copying, not a certain one. Suggest descriptions in their place (`"One of: positive, negative"`, `"yes/no — does it try to answer?"`) and say to test the change on the model in use, with weak inputs as well as strong ones. *Reproduced here, and mixed: with every criterion shown as `false`, Gemma 4 E2B scored 7 of 10 strong answers ≥4/5; described, 9 of 10. Gemma 4 E4B didn't copy (10 → 10); Llama 3.1 didn't change (7 → 7). Describing didn't loosen the judge: no weak answer scored ≥4 on any model, before or after.*
+- **Concrete values in slots:** `"sentiment": "positive"`, `"ontopic": false`, `"score": 7`. Flag them as a *possible* source of copying, not a certain one. Suggest descriptions in their place (`"One of: positive, negative"`, `"yes/no — does it try to answer?"`) and say to test the change on the model in use, with weak inputs as well as strong ones. *Reproduced here, and mixed: helped Gemma 4 E2B, no change on Gemma 4 E4B or Llama 3.1, and describing didn't make the judge easier on weak answers. [Entry 2](https://github.com/lapsiscalami/llm-on-a-leash/blob/master/PATTERNS.md#2-describe-the-answer-in-your-example-dont-show-one).*
 - **Any instruction to answer "true or false"**, in the system or user text, whatever the slots show. Quote the line. Ask for "yes" or "no" instead; small models parrot `false` from an example and a "true/false" instruction reinforces it.
 - **Choices without the `One of:` prefix.**
 - **Real input data pasted into the example** (names, items, numbers from this request).
@@ -28,11 +28,11 @@ Flag each of these in the example the model sees:
 - **A copied real answer.** A format example that contains a real question or answer ("How do the factions handle resource scarcity?") gets echoed. Replace it with a description of what to write.
 
 ### 3. Choices: will the model spread out, or collapse?
-- **"Pick something new / be creative / vary":** the model will collapse onto a few favourites. Recommend dealing from a seeded shuffled list in code. *Reproduced here on three models: topics used across 40 questions went 9 → 14, 8 → 13, 8 → 16 (target ~17 of 20); games repeating a topic 5 → 1, 11 → 2, 6 → 0.*
-- **"Pick one of N" classifications:** these can collapse onto one option on some models. Suggest the user **measure** the spread on their model before changing anything. Yes/no decomposition is *not* a proven fix: it lifted one model, hurt another, and made a third collapse outright.
+- **"Pick something new / be creative / vary":** the model will collapse onto a few favourites. Recommend dealing from a seeded shuffled list in code. *Reproduced here on all three models: a clear gain in spread and far fewer repeats, still short of random. [Entry 1](https://github.com/lapsiscalami/llm-on-a-leash/blob/master/PATTERNS.md#1-dont-ask-for-variety-deal-it).*
+- **"Pick one of N" classifications:** these can collapse onto one option on some models. A well-formed one (a `One of:` list, a few options, code owning what each means) is not a finding by itself: put "measure how answers spread across its options" under **What to measure**. Report it as a finding only when there's a sign of trouble: an unprefixed or long option list, a prompt crowded with other fields, or a reported missing option. Yes/no decomposition is *not* a proven fix: it lifted one model, hurt another, and made a third collapse outright. For a classification the application depends on, a decision model may serve better ([entry 11](https://github.com/lapsiscalami/llm-on-a-leash/blob/master/PATTERNS.md#11-for-a-closed-answer-ask-a-decision-model)). *Reproduced here. [Entry 8](https://github.com/lapsiscalami/llm-on-a-leash/blob/master/PATTERNS.md#8-watch-pick-one-fields-collapse).*
 
 ### 4. Numbers: is the model asked for a float or a score?
-- Flag numeric output fields where the model is being *creative* (amounts, weights, intensities). Recommend a few words mapped to ranges in code. *Reproduced here: right level, numbers → words, 10 → 17 (Gemma 4 E2B), 10 → 15 (Llama 3.1), 13 → 13 (Gemma 4 E4B): a clear gain on smaller models, insurance on larger ones.*
+- Flag numeric output fields where the model is being *creative* (amounts, weights, intensities). Recommend a few words mapped to ranges in code. *Reproduced here: helped the two smaller models, not Gemma 4 E4B, where it's insurance rather than a fix. [Entry 3](https://github.com/lapsiscalami/llm-on-a-leash/blob/master/PATTERNS.md#3-ask-for-words-not-numbers).*
 - Leave alone numbers the model only echoes (ids, counts it was given).
 - Also flag numbers *given to* the model as scores ("intensity 4/5"). Suggest a word ("dire").
 
@@ -43,22 +43,22 @@ Read the parser:
 - **Required fields that are really optional:** small models omit them. Default them or derive them.
 - **Silent fallback:** if the parser can never fail, is every fallback **logged**? If not, flag it. A field that always falls back looks healthy.
 - **Optional events or actions:** does an unrecognised value get rounded to a real one? If absence means "nothing happens", it should drop instead.
-- *Reproduced here: on Gemma 4 E4B, a strict check kept 220 of 260 yes/no and pick-one answers; forgiving kept 260. All 40 rescued answers were "yes — <reason>" or "no — <reason>". The smaller models didn't do this, and a later E4B run didn't either: the habit comes and goes, which is why the parser should be forgiving by default.*
+- *Reproduced here: in one run Gemma 4 E4B kept talking after "yes" or "no", and a strict parser threw those answers away; the smaller models didn't, and a later E4B run didn't either. The habit comes and goes, which is why the parser should be forgiving by default. [Entry 4](https://github.com/lapsiscalami/llm-on-a-leash/blob/master/PATTERNS.md#4-accept-answers-that-are-almost-right-but-record-every-fallback).*
 
 ### 6. Chaining: is one call's output handed to another as a default?
 - Flag prompts that inject a previous model call's guess ("the validator thinks X — use it unless clearly wrong"). Recommend each call work from the original input instead.
-- *Reproduced here, and small: the same 30 plans judged with and without an upstream guess moved toward the guess vs away 1 vs 0 (Gemma 4 E2B), 3 vs 0 (Gemma 4 E4B), 1 vs 1 (Llama 3.1). One direction on both Gemmas, not firm at 30 plans. When the guess was wrong the judge went with it 5 of 5, 3 of 4 and 3 of 8 times, but the judge alone misread most of those plans the same way. Recommend the fix as design hygiene: the measured pull is real in direction but modest.*
+- *Reproduced here, and small: a pull toward the guess on both Gemmas, none on Llama 3.1, too few plans to call it firm. Recommend the fix as design hygiene: the measured pull is real in direction but modest. [Entry 5](https://github.com/lapsiscalami/llm-on-a-leash/blob/master/PATTERNS.md#5-dont-pass-one-calls-guess-into-the-next).*
 
 ### 7. Temperature: is it set per prompt and per model?
 - Flag one global temperature across prompts, or one value copied across models. Recommend a level per prompt (logic / balanced / creative) mapped to a number per model, and check the model maker's recommendation (Google recommends 1.0 for Gemma 4). Present this as configuration hygiene, not a measured gain.
-- *Reproduced here on Gemma 4 E4B, no clear gap: the pre-fix judge caught 6 of 10 "take from an enemy" plans at 0.1 and 5 of 10 at 1.0, and the fixed judge went 21 vs 23 of 30 the other way. Recommend the per-model table because makers' recommendations differ, not because cooler measured better.*
+- *Reproduced here on Gemma 4 E4B, no clear gap between 0.1 and 1.0. Recommend the per-model table because makers' recommendations differ, not because cooler measured better. [Entry 6](https://github.com/lapsiscalami/llm-on-a-leash/blob/master/PATTERNS.md#6-set-temperature-for-the-job-and-the-model).*
 
 ### 8. Length: is prose capped from above?
 - Prose fields with no cap: recommend "up to ~N words". Flag ranges ("150–300 words"); small models ignore floors.
 - List-of-prose fields with no per-item cap: recommend "each ≤N words".
 - Narratives with no opening instruction: suggest "Open with a zinger of what happened."
 - Length limits stated in several places: recommend one place.
-- *Measured in NextOath, not reproduced here: over-long list items 94% → 0%, filler openings 33% → 0%.*
+- *Measured in NextOath, not reproduced here: large drops in over-long list items and filler openings. [Entry 7](https://github.com/lapsiscalami/llm-on-a-leash/blob/master/PATTERNS.md#7-cap-length-from-above-and-remove-filler-openings).*
 
 ## Output
 
@@ -66,7 +66,7 @@ A short report with:
 
 1. **Findings, most expensive first.** For each: the line or field (name the field exactly as it appears), what will go wrong, the fix, and the evidence level (reproduced here / measured in NextOath, not reproduced here / experience).
 2. **What to measure.** The one or two numbers that would show whether the fixes worked on *their* model (for example "distinct choices across 40 calls", "replies a strict parser rejects").
-3. Nothing else. Don't rewrite the whole prompt unless asked. Suggest the smallest change that fixes each finding. When a fix is a one- or two-line guard in the parser, add that it can be pinned with the `pin-the-fix` skill (guide entry 9) so a refactor can't delete it.
+3. Nothing else. Don't rewrite the whole prompt unless asked. Suggest the smallest change that fixes each finding. When a fix is a one- or two-line guard in the parser, add that it can be pinned with the `pin-the-fix` skill ([guide entry 9](https://github.com/lapsiscalami/llm-on-a-leash/blob/master/PATTERNS.md#9-pin-the-fix)) so a refactor can't delete it.
 
 If nothing needs fixing, the first line of the report is exactly `No findings.` and the rest says, briefly, what the prompt already does right.
 

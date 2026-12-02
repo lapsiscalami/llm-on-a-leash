@@ -17,3 +17,6 @@ drafts/
 # OS noise
 .DS_Store
 Thumbs.db
+
+# An in-progress demo recording (src/decide.ts); replaced into fixtures/ only when the run finishes.
+fixtures/*.partial

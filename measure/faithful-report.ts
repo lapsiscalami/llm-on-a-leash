@@ -15,7 +15,8 @@ const KNOWN: Record<string, string> = {
   "gemma4-e2b-it-q4-K-M": "gemma4:e2b (T=0.1 / 0.8)",
   "llama3.1-8b": "llama3.1:8b (T=0.1 / 0.8)",
 };
-const MODELS = [...new Set(files.map((f) => f.replace(/\.json$/, "").replace(/^(post2|chain|parrot)-/, "")))]
+// decisions-<model>.json holds a decision model's run (section 11), not a chat model.
+const MODELS = [...new Set(files.filter((f) => !f.startsWith("decisions-")).map((f) => f.replace(/\.json$/, "").replace(/^(post2|chain|parrot)-/, "")))]
   .sort((a, b) => (a in KNOWN ? 0 : 1) - (b in KNOWN ? 0 : 1) || a.localeCompare(b))
   .map((key) => ({ key, label: KNOWN[key] ?? key }));
 // Test B (parroting) can be re-run on its own (`--parrot`), which writes
@@ -241,3 +242,26 @@ for (const m of MODELS) {
   console.log(`${m.label.padEnd(34)} before ${fmt(s.before).padEnd(42)} after ${fmt(s.after)}`);
 }
 console.log("");
+
+// ─── 11. Decision model (PATTERNS entry 11 → DECISIONS.md) ───────────────
+// The same 30 plans as section 8, asked of a decision model three ways:
+//   npx tsx measure/faithful-decisions.ts      (default: laya via Ollama)
+const decisionFiles = files.filter((f) => f.startsWith("decisions-"));
+if (decisionFiles.length) {
+  h("11. DECISION MODEL — the section-8 plans, kinds caught out of 10 each");
+  const fmt = (x: { correct: string; caught: Record<string, string> }) => `${x.correct} (place ${x.caught.place}, capture ${x.caught.capture}, trap ${x.caught.trap})`;
+  for (const f of decisionFiles) {
+    const d = load(f);
+    console.log(`${String(d.model)} (${String(d.date).slice(0, 10)}, input: ${d.input})`);
+    for (const v of ["bare", "described", "choice"]) {
+      if (d.summary[v]) console.log(`  ${v.padEnd(10)} ${fmt(d.summary[v])}`);
+    }
+    // Warm-call speed: the first call of a run also loads the model.
+    const warm = (d.rows as { ms: number }[]).slice(1).map((r) => r.ms);
+    console.log(`  median call ${median(warm)} ms (the first call, which loads the model, left out)`);
+  }
+  console.log("");
+} else {
+  h("11. DECISION MODEL — not run yet");
+  console.log("  ollama pull laya && npx tsx measure/faithful-decisions.ts");
+}
