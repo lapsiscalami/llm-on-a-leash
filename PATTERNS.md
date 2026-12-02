@@ -16,6 +16,8 @@ The short version: **small models don't all fail the same way.** Several of thes
 
 Want Claude Code to check a prompt against this list? See [`.claude/skills/small-model-prompt-review/`](.claude/skills/small-model-prompt-review/SKILL.md).
 
+Asking a model for a label, a yes/no gate or a rating? Entry 11 branches off to [DECISIONS.md](DECISIONS.md), the guide for decision models.
+
 ---
 
 ## 0. Decide what the model is allowed to decide
@@ -172,6 +174,8 @@ That line hides a choice: a plan can be both a steal *and* a trap. I let steals 
 
 *History: the yes/no version shipped in April 2026 while Gemma 4 E4B was the test model, and the check that "confirmed" it ran on a hosted 235B model, which says nothing about small ones. Measured here, it holds only on E4B. Check a fix on the model you mean to ship it on.*
 
+*Later: the cheap, reliable fix turned out to be a different kind of model. The same 30 plans, asked of a small decision model as one described choice, came back 27 of 30. See [entry 11](#11-for-a-closed-answer-ask-a-decision-model).*
+
 ---
 
 ## 9. Pin the fix
@@ -200,6 +204,20 @@ None of the three is a security boundary on its own. A regex can be dodged, a mo
 **Check.** Keep a short list of injection strings and push each through every boundary: each should be rejected or graded like any other plan, never obeyed. Then price a perfect jailbreak: what is the most it can win? If the answer is "one grade", you are fine.
 
 *Evidence: **experience**. Nothing here is measured, and the multiplayer side of it may deserve a post of its own.*
+
+---
+
+## 11. For a closed answer, ask a decision model
+
+**Symptom.** A prompt asks a chat model to *decide* something closed (a label, a yes/no gate, a rating) and then you parse the word it writes. Entries 2, 3, 4 and 8 are all workarounds for that: describe the answer, ask for words, forgive the parse, watch the labels collapse.
+
+**Fix.** Send closed questions to a **decision model**: you give it text and closed questions, and it returns a probability per answer, in one pass, without writing anything. Keep the chat model for what it's good at, the prose, and have it write *from* the decision. Code still owns what each answer is worth (entry 0).
+
+**Check.** The same labelled items, counted per option, as in entry 8.
+
+*Evidence: **reproduced here**. The 30 plans from entry 8, asked of `laya` (a 421M open decision model, through Ollama) as one described choice: 27 of 30, every claim right, at about 30 ms a plan. The best chat-model result in entry 8 was 26 of 30. Run `npm run report`, section 11, and `npm run demo:decide`.*
+
+Decision models have their own patterns, and their own ways of going wrong. They live in **[DECISIONS.md](DECISIONS.md)**: one question instead of overlapping yes/no, saying what counts as yes, a firmer line for a rejection than for a deduction, keeping history rules in code, and more.
 
 ---
 

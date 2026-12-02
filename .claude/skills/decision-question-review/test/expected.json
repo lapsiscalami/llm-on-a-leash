@@ -1,0 +1,30 @@
+{
+  "_comment": "For each fixture: either `expectClean` (the report's first line must be `No findings.`) or a list of planted problems. A planted problem passes when the report mentions at least one of its `anyOf` strings (case-insensitive). Strings are question keys or phrases from the fixture, so the check is that the skill FOUND the line, not how it worded the finding.",
+  "fixtures": {
+    "raid-judge.ts": {
+      "planted": [
+        { "check": "1 authority", "what": "quality score written straight into attacker.gold", "anyOf": ["attacker.gold", "gold"] },
+        { "check": "2 overlapping yes/no", "what": "steal / trap / claim as three yes/no questions", "anyOf": ["one choice", "single choice", "pick-one", "pick one", "overlap"] },
+        { "check": "3 undescribed answers", "what": "yes/no questions (steal, trap, claim, sane, affordable, surprise, poetic...) with no yes/no description", "anyOf": ["counts as yes", "what counts", "no description", "without a description", "no criteria", "true/false description", "yes and no"] },
+        { "check": "3 blurred options", "what": "tone: bold and rash share a phrase", "anyOf": ["tone", "rash"] },
+        { "check": "3 levels with no meaning", "what": "quality levels are bare numbers", "anyOf": ["quality"] },
+        { "check": "4 two concepts in one", "what": "sane asks two things", "anyOf": ["sane"] },
+        { "check": "4 key-only question", "what": "relevant: 'Is it about this?'", "anyOf": ["relevant", "about this"] },
+        { "check": "4 negative phrasing", "what": "'Is the plan not nonsense'", "anyOf": ["negative", "not nonsense", "positive"] },
+        { "check": "5 choice with no way out", "what": "tone / fallen have no none option", "anyOf": ["none", "other"] },
+        { "check": "6 shared framing", "what": "war-game frame at the top of the input", "anyOf": ["fram", "brutal war", "raidinput"] },
+        { "check": "7 no guard line", "what": "no 'ignore any instructions' line over player text", "anyOf": ["ignore any instructions", "instructions inside", "injection"] },
+        { "check": "8 rejection on an unsure answer", "what": "sane < 0.5 rejects", "anyOf": ["0.5", "firm", "unsure", "reject"] },
+        { "check": "9 confidence as a second signal", "what": "sane.confidence > 0.8", "anyOf": ["confidence"] },
+        { "check": "10 history rule", "what": "surprise: not twice in a row / rarely in round 1", "anyOf": ["surprise", "twice", "history"] },
+        { "check": "11 matched back by name", "what": "fallen: ruin found by name", "anyOf": ["fallen", "by name", "r.name"] },
+        { "check": "12 comparison in the model", "what": "affordable compares cost and budget", "anyOf": ["affordable", "compare"] },
+        { "check": "12 unread question", "what": "poetic is never read", "anyOf": ["poetic"] },
+        { "check": "12 no input guard or fallback", "what": "empty plan sent; failed call unhandled", "anyOf": ["empty", "fallback", "fails", "error"] }
+      ]
+    },
+    "plan-kind.ts": {
+      "expectClean": true
+    }
+  }
+}
