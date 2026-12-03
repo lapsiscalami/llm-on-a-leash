@@ -259,6 +259,23 @@ if (decisionFiles.length) {
     // Warm-call speed: the first call of a run also loads the model.
     const warm = (d.rows as { ms: number }[]).slice(1).map((r) => r.ms);
     console.log(`  median call ${median(warm)} ms (the first call, which loads the model, left out)`);
+    // Paired against each chat model's better form from section 8, plan by plan.
+    type Row = { plan: string; intended: string; variant: string; read: string };
+    const choice = new Map((d.rows as Row[]).filter((r) => r.variant === "choice").map((r) => [r.plan, r.read === r.intended]));
+    if (choice.size) {
+      for (const m of MODELS) {
+        const f = `${m.key}.json`; if (!files.includes(f)) continue;
+        const rows = load(f).collapse.rows as Row[];
+        const right = (v: string) => rows.filter((r) => r.variant === v && r.read === r.intended).length;
+        const v = right("after") > right("before") ? "after" : "before";
+        let up = 0, down = 0;
+        for (const r of rows.filter((x) => x.variant === v)) {
+          const chat = r.read === r.intended, dec = choice.get(r.plan);
+          if (dec && !chat) up++; else if (chat && dec === false) down++;
+        }
+        console.log(`  choice vs ${m.label} (${v === "before" ? "pick-one" : "yes/no"}, its better form): ${up} better, ${down} worse (p ${fmtP(signTest(up, down))})`);
+      }
+    }
   }
   console.log("");
 } else {

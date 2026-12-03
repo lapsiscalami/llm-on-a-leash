@@ -17,8 +17,12 @@ interface Chart {
   ticks: number[];
   before: string;
   after: string;
-  target: { value: number; label: string };
+  target?: { value: number; label: string };
   rows: { model: string; before: number; after: number }[];
+  /** Left edge of the plot; raise it when row labels are longer than a model name. */
+  x0?: number;
+  /** Appended to each dot's value label, e.g. " s". */
+  unit?: string;
 }
 
 const CHARTS: Chart[] = [
@@ -58,6 +62,27 @@ const CHARTS: Chart[] = [
     target: { value: 10, label: "A fair judge" },
     rows: [{ model: "E2B", before: 7, after: 9 }, { model: "Llama 3.1", before: 7, after: 7 }, { model: "E4B", before: 10, after: 10 }],
   },
+  {
+    // Report section 8 (each chat model's better form: pick-one for E2B and
+    // Llama 3.1, yes/no for E4B) against section 11 (laya, one choice).
+    file: "decision-accuracy",
+    title: "Plans classified correctly out of 30, each chat model in its better form vs a decision model",
+    axis: "Plans classified correctly (out of 30)",
+    max: 30, ticks: [0, 10, 20, 30],
+    before: "Chat model", after: "Decision model",
+    target: { value: 30, label: "Perfect" },
+    rows: [{ model: "E2B", before: 26, after: 27 }, { model: "Llama 3.1", before: 23, after: 27 }, { model: "E4B", before: 23, after: 27 }],
+  },
+  {
+    // DECISIONS.md D4: measured in NextOath, not reproduced here.
+    file: "decision-latency",
+    title: "Seconds until the game can act on a verdict, one chat call vs a decision call with the prose written afterwards",
+    axis: "Seconds until the game can act (fewer is better)",
+    max: 14, ticks: [0, 2, 4, 6, 8, 10, 12, 14],
+    before: "Chat model call", after: "Decision call",
+    rows: [{ model: "Judge an answer", before: 12.5, after: 0.35 }, { model: "Judge an action", before: 7.8, after: 0.32 }],
+    x0: 156, unit: " s",
+  },
 ];
 
 // GitHub's own Primer colors, so the charts sit naturally on either theme.
@@ -69,9 +94,12 @@ const THEMES = {
 // Drawn at 520 wide so GitHub's README column shows it at 1:1 and a phone
 // (~350px) scales it to ~0.67, which keeps the 16px labels at ~11px.
 const W = 520, X0 = 92, X1 = 494, ROW0 = 118, ROW_GAP = 64;
+const PLOT_X0 = X0;
 const FONT = `-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif`;
 
 function svg(c: Chart, t: (typeof THEMES)["light"]): string {
+  const X0 = c.x0 ?? PLOT_X0; // shadows the default for this chart only
+  const u = (v: number) => `${v}${c.unit ?? ""}`;
   const x = (v: number) => X0 + ((X1 - X0) * v) / c.max;
   const lastRow = ROW0 + ROW_GAP * (c.rows.length - 1);
   const axisY = lastRow + 38, H = axisY + 58;
@@ -101,11 +129,13 @@ function svg(c: Chart, t: (typeof THEMES)["light"]): string {
   out.push(`<text x="${(X0 + X1) / 2}" y="${axisY + 30}" font-size="16" fill="${t.muted}" text-anchor="middle">${c.axis}</text>`);
 
   // Target: subtle dashed line, labelled at the top; anchored so it never runs off the edge.
-  const tx = x(c.target.value);
-  const anchor = tx > X1 - 120 ? "end" : tx < X0 + 120 ? "start" : "middle";
-  const labelX = anchor === "end" ? tx + 4 : anchor === "start" ? tx - 4 : tx;
-  out.push(`<line x1="${tx}" y1="${ROW0 - 26}" x2="${tx}" y2="${axisY - 14}" stroke="${t.muted}" stroke-width="1.5" stroke-dasharray="4 4"/>`);
-  out.push(`<text x="${labelX}" y="${ROW0 - 34}" font-size="15" fill="${t.muted}" text-anchor="${anchor}">${c.target.label} · ${c.target.value}</text>`);
+  if (c.target) {
+    const tx = x(c.target.value);
+    const anchor = tx > X1 - 120 ? "end" : tx < X0 + 120 ? "start" : "middle";
+    const labelX = anchor === "end" ? tx + 4 : anchor === "start" ? tx - 4 : tx;
+    out.push(`<line x1="${tx}" y1="${ROW0 - 26}" x2="${tx}" y2="${axisY - 14}" stroke="${t.muted}" stroke-width="1.5" stroke-dasharray="4 4"/>`);
+    out.push(`<text x="${labelX}" y="${ROW0 - 34}" font-size="15" fill="${t.muted}" text-anchor="${anchor}">${c.target.label} · ${c.target.value}</text>`);
+  }
 
   // One row per model: thin connector, gray "before" dot, accent "after" dot, both labelled.
   c.rows.forEach((r, i) => {
@@ -120,8 +150,16 @@ function svg(c: Chart, t: (typeof THEMES)["light"]): string {
     }
     out.push(`<circle cx="${x(r.before)}" cy="${y}" r="8" fill="${t.before}"/>`);
     out.push(`<circle cx="${x(r.after)}" cy="${y}" r="8" fill="${t.after}"/>`);
-    out.push(`<text ${at(x(r.before), String(r.before))} y="${y - 15}" font-size="15" fill="${t.muted}" ${halo}>${r.before}</text>`);
-    out.push(`<text ${at(x(r.after), String(r.after))} y="${y - 15}" font-size="15" font-weight="600" fill="${t.text}" ${halo}>${r.after}</text>`);
+    if (Math.abs(x(r.after) - x(r.before)) < 30) {
+      // Dots nearly touch: push the labels apart, each to its own side.
+      const [lo, hi] = r.before < r.after ? [x(r.before), x(r.after)] : [x(r.after), x(r.before)];
+      const side = (v: number) => (x(v) === lo ? `x="${lo - 2}" text-anchor="end"` : `x="${hi + 2}" text-anchor="start"`);
+      out.push(`<text ${side(r.before)} y="${y - 15}" font-size="15" fill="${t.muted}" ${halo}>${u(r.before)}</text>`);
+      out.push(`<text ${side(r.after)} y="${y - 15}" font-size="15" font-weight="600" fill="${t.text}" ${halo}>${u(r.after)}</text>`);
+      return;
+    }
+    out.push(`<text ${at(x(r.before), u(r.before))} y="${y - 15}" font-size="15" fill="${t.muted}" ${halo}>${u(r.before)}</text>`);
+    out.push(`<text ${at(x(r.after), u(r.after))} y="${y - 15}" font-size="15" font-weight="600" fill="${t.text}" ${halo}>${u(r.after)}</text>`);
   });
   out.push(`</svg>`);
   return out.join("\n") + "\n";

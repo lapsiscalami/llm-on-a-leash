@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 278" width="520" height="278" role="img" aria-labelledby="t" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif">
+<title id="t">Seconds until the game can act on a verdict, one chat call vs a decision call with the prose written afterwards</title>
+<rect x="0.5" y="0.5" width="519" height="277" rx="8" fill="#ffffff" stroke="#d1d9e0"/>
+<circle cx="162" cy="32" r="6" fill="#8c959f"/>
+<text x="174" y="37" font-size="16" fill="#1f2328">Chat model call</text>
+<circle cx="333" cy="32" r="6" fill="#0969da"/>
+<text x="345" y="37" font-size="16" fill="#1f2328">Decision call</text>
+<line x1="156" y1="92" x2="156" y2="206" stroke="#d1d9e0" stroke-width="1"/>
+<text x="156" y="222" font-size="15" fill="#59636e" text-anchor="middle">0</text>
+<line x1="204.28571428571428" y1="92" x2="204.28571428571428" y2="206" stroke="#d1d9e0" stroke-width="1"/>
+<text x="204.28571428571428" y="222" font-size="15" fill="#59636e" text-anchor="middle">2</text>
+<line x1="252.57142857142856" y1="92" x2="252.57142857142856" y2="206" stroke="#d1d9e0" stroke-width="1"/>
+<text x="252.57142857142856" y="222" font-size="15" fill="#59636e" text-anchor="middle">4</text>
+<line x1="300.8571428571429" y1="92" x2="300.8571428571429" y2="206" stroke="#d1d9e0" stroke-width="1"/>
+<text x="300.8571428571429" y="222" font-size="15" fill="#59636e" text-anchor="middle">6</text>
+<line x1="349.1428571428571" y1="92" x2="349.1428571428571" y2="206" stroke="#d1d9e0" stroke-width="1"/>
+<text x="349.1428571428571" y="222" font-size="15" fill="#59636e" text-anchor="middle">8</text>
+<line x1="397.42857142857144" y1="92" x2="397.42857142857144" y2="206" stroke="#d1d9e0" stroke-width="1"/>
+<text x="397.42857142857144" y="222" font-size="15" fill="#59636e" text-anchor="middle">10</text>
+<line x1="445.7142857142857" y1="92" x2="445.7142857142857" y2="206" stroke="#d1d9e0" stroke-width="1"/>
+<text x="445.7142857142857" y="222" font-size="15" fill="#59636e" text-anchor="middle">12</text>
+<line x1="494" y1="92" x2="494" y2="206" stroke="#d1d9e0" stroke-width="1"/>
+<text x="494" y="222" font-size="15" fill="#59636e" text-anchor="middle">14</text>
+<text x="325" y="250" font-size="16" fill="#59636e" text-anchor="middle">Seconds until the game can act (fewer is better)</text>
+<text x="142" y="123" font-size="16" font-weight="600" fill="#1f2328" text-anchor="end">Judge an answer</text>
+<line x1="457.7857142857143" y1="118" x2="164.45" y2="118" stroke="#afb8c1" stroke-width="2"/>
+<circle cx="457.7857142857143" cy="118" r="8" fill="#8c959f"/>
+<circle cx="164.45" cy="118" r="8" fill="#0969da"/>
+<text x="457.7857142857143" text-anchor="middle" y="103" font-size="15" fill="#59636e" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">12.5 s</text>
+<text x="164.45" text-anchor="middle" y="103" font-size="15" font-weight="600" fill="#1f2328" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">0.35 s</text>
+<text x="142" y="187" font-size="16" font-weight="600" fill="#1f2328" text-anchor="end">Judge an action</text>
+<line x1="344.3142857142857" y1="182" x2="163.72571428571428" y2="182" stroke="#afb8c1" stroke-width="2"/>
+<circle cx="344.3142857142857" cy="182" r="8" fill="#8c959f"/>
+<circle cx="163.72571428571428" cy="182" r="8" fill="#0969da"/>
+<text x="344.3142857142857" text-anchor="middle" y="167" font-size="15" fill="#59636e" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">7.8 s</text>
+<text x="163.72571428571428" text-anchor="middle" y="167" font-size="15" font-weight="600" fill="#1f2328" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">0.32 s</text>
+</svg>
